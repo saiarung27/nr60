@@ -4,7 +4,7 @@ Private research on the maximum number of binary 4 × 4 markers with Hamming dis
 
 ## Current checkpoint
 
-The [computer-assisted proof](evidence/NR60-Optimality.pdf) and exact Python and C++ verification are complete. The Lean formalization is in progress. The pinned project builds the grid specification, including the cell enumeration, rotation conventions and the size of the half-turn representative list.
+The [computer-assisted proof](evidence/NR60-Optimality.pdf) and exact Python and C++ verification are complete. The Lean formalization is in progress. Lean verifies the concrete witness, its size, the grid semantics, the sum-of-squares argument, the reduction to six counts and the upper bound conditional on the finite check allTests. The remaining task is to discharge that finite check inside the Lean kernel.
 
 ## Continue locally
 
@@ -18,7 +18,6 @@ The last command also needs a C++17 compiler. No external Lean packages are requ
 
 ## Remaining Lean work
 
-1. Check the concrete 60-marker witness against NR60.Valid.
-2. Prove the positive kernel bound using a sum of squares.
-3. Reduce comparisons of half-turn pairs to six counts, verify all admissible counts by kernel reduction, and deduce the bound for arbitrary dictionaries.
-4. Combine the results and check theorem axioms on a clean build.
+1. Prove NR60.allTests = true with kernel reduction in bounded chunks.
+2. Combine NR60.upper_given with NR60.witness_valid and NR60.witness_length.
+3. Check theorem axioms, replay the kernel, run mutations and audit a clean build.
