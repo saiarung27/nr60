@@ -1,0 +1,29 @@
+Terms including constant: 47
+Diagonals k=3..8: 1219250 1219325 1219296 1178692 1192706 1201162
+Admissible ordered off-diagonal types: 429 maximum: -6
+Upper bound on half-turn pairs: 121
+Upper bound on markers: 60
+Full-size LP values at 0 and 6..16: 143360 0 -420 0 -420 0 -420 -3584 -5028 -7168 -18340 0
+Full code: 256 fixed by half-turn: 16
+Markers: 60 oriented words: 240
+Distances over 28680 pairs: {6: 12544, 8: 3472, 10: 12544, 16: 120}
+Distinct received words with up to two errors: 32880
+Eligible outside markers: 13476 fewest conflicts: 11 attained by: 32
+Compiling the independent C++17 verifier.
+C++ Six diagonals: 1219250 1219325 1219296 1178692 1192706 1201162
+C++ Compatible comparisons: 263700
+C++ Largest off-diagonal: -6
+C++ Largest diagonal: 1219325
+C++ Distance 6 pairs: 12544
+C++ Distance 8 pairs: 3472
+C++ Distance 10 pairs: 12544
+C++ Distance 16 pairs: 120
+C++ PASS
+All six diagonal scores, all 429 off-diagonal scores and their multiplicities agree.
+Both rejected duplicate marker.
+Both rejected one-cell error.
+Both rejected odd size for U.
+Both rejected negative scale.
+Both rejected altered scale.
+Both rejected missing row.
+AUDIT PASS

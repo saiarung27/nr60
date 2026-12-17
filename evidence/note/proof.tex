@@ -1,0 +1,227 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,top=0.97in,bottom=0.96in,left=0.86in,right=0.86in,headheight=22pt,headsep=12pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage{mathpazo}
+\usepackage[scaled=0.91]{helvet}
+\usepackage{courier}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{112B3C}
+\definecolor{teal}{HTML}{00695F}
+\definecolor{grey}{HTML}{4A6573}
+\definecolor{rulegrey}{HTML}{CBD9DD}
+\definecolor{mint}{HTML}{E5F4EE}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={NR60 | Exactly 60 square markers at distance six},pdfauthor={Private verification note},pdfsubject={A constructive lower bound and an exact integer upper certificate}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.0pt}
+\linespread{1.065}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}NR60\quad\textcolor{grey}{/}\quad\textcolor{ink}{SQUARE FIDUCIAL MARKERS}}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}MATHEMATICAL VERIFICATION}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Private research note\quad / \quad 17 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage\;\textcolor{grey}{/ 6}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegrey}\leaders\hrule height .6pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegrey}\leaders\hrule height .6pt\hfill}\vspace{6pt}}
+\newcommand{\lead}[2]{\pdfbookmark[1]{#2}{p\thepage}\noindent{\sffamily\bfseries\color{teal}\fontsize{9.5}{11}\selectfont #1\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{23.4}{26}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\sffamily\bfseries\fontsize{13.3}{15}\selectfont\color{teal}#1\par}\nobreak}
+\newcommand{\note}[1]{{\sffamily\small\color{grey}#1\par}}
+\newcommand{\highlight}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{mint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\nn}[1]{\texttt{#1}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\HH}{\operatorname{dist}}
+\newcommand{\K}[3]{K_{#1}(#2,#3)}
+\newcommand{\sumM}{\sum_{U,V,M}}
+\newcommand{\squ}{\hfill\(\square\)}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\lead{01\quad THE RESULT}{Exactly 60 square markers at distance six}
+\highlight{\textbf{Theorem.} A dictionary of binary $4\times4$ markers can contain at most \textbf{60 markers} if every pair of distinct observations must differ in at least six cells, including different rotations of the same marker. This bound is attained.}
+
+A marker is a grid of 16 bits. Its four orientations must all be distinguishable. In particular, a symmetric grid with two identical orientations fails the criterion. No constraint is imposed on the number of black cells or on neighboring cell transitions.
+
+\sub{Why 61 is impossible}
+Let $R$ turn the grid clockwise by $90^\circ$ and let $T=R^2$. A dictionary with $p$ markers has $4p$ different oriented words. Group them in pairs under $T$. Each marker contributes exactly two pairs, as shown for the first marker in the construction.
+
+\smallskip
+\includegraphics[width=\linewidth]{example.pdf}
+\note{Four views of marker 01D3. A filled cell denotes a one. The outer detection border is omitted.}
+
+For any $N$ such pairs satisfying the distance rule, the certificate on pages 3--4 and 6 gives
+\[
+       10{,}000\,N^2\ \le\ 1{,}219{,}325\,N .
+\]
+Hence $N\le121$ as an integer. Since $N=2p$, we obtain $p\le60$. The construction on page 2 attains this bound. The upper bound allows arbitrary binary words of either parity and uses only the half-turn symmetry.
+
+\sub{What this settles}
+Quesada Conejero et al.\ [1] reached 31 markers in their exact search and 34 with their heuristic, leaving the maximum undetermined. The construction adds 26 markers to that reported result. A separate calculation on page 5 explains why a dictionary cannot use all 256 words of an optimal unrestricted code.
+
+If the four reflected views must also be distinguished, each marker requires four half-turn pairs. The same bound gives $p\le30$. Attainability in this variant is unresolved here.
+\newpage
+
+\lead{02\quad CONSTRUCTION}{A dictionary that attains the bound}
+Index rows and columns by $r,c\in\{0,1,2,3\}$, starting at the top left. Cell $(r,c)$ is bit $4r+c$, with bit zero the least significant. A clockwise turn sends $(r,c)$ to $(c,3-r)$. We construct a Nordstrom--Robinson code in these coordinates.
+
+\sub{Generate the 256 words}
+Form $B$ from all subset XORs of the five hexadecimal masks in the first row below, including the empty XOR. Let $Q$ be the eight offsets in the second row.
+\[
+\begin{aligned}
+ B\text{ generators}\quad &\nn{FFFF\quad F710\quad 4DB2\quad 1BD8\quad 2E74}\\
+ Q\quad &\nn{0000\quad 55C0\quad 66A0\quad 29E0\quad 1F20\quad 7A40\quad 4370\quad 3C90}
+\end{aligned}
+\]
+Set $C=\{b\mathbin{\oplus} q:b\in B,\ q\in Q\}$. Direct enumeration gives $|B|=32$, $|C|=256$ and $R(C)=C$. Exactly 16 words satisfy $Tx=x$. Removing them leaves 240 words, each in a four-element orbit. Choose the least integer in each orbit. Uniqueness [2] identifies the code. The distance checks suffice for the lower bound.
+
+\sub{All 60 representatives}
+\includegraphics[width=\linewidth]{hex.pdf}
+
+\sub{Distance checks}
+Counting all unordered pairs, including orientations of the same marker, gives the following totals.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\textbf{Word set} & $d=6$ & $d=8$ & $d=10$ & $d=16$ & \textbf{Total}\\
+\midrule
+All 256 words & 14,336 & 3,840 & 14,336 & 128 & 32,640 \\
+240 orientations & 12,544 & 3,472 & 12,544 & 120 & 28,680\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The 240 radius-two Hamming balls contain $240(1+16+120)=32{,}880$ distinct received words. This establishes unique correction of up to two cell errors when the grid is sampled correctly.
+
+\sub{Local changes to this dictionary}
+Among all $2^{16}$ grids, 13,476 other rotation classes pass the self-distance test. Each comes within five bits of at least 11 existing markers in some orientation. Exactly 32 conflict with just 11. This test concerns only the displayed dictionary.
+\newpage
+
+\lead{03\quad UPPER BOUND}{A sum of squares for half-turn pairs}
+The half-turn exchanges eight disjoint pairs of cells. Fix an order on the two cells in each position $i\in\{1,\ldots,8\}$. Write their values as $(t_i,t_i\oplus s_i)$. Here $s_i$ records disagreement. Set $S=\{i:s_i=1\}$ and $k=|S|$. A half-turn replaces $t$ by $t\oplus s$. Its distance from the starting word is $2k$, so the allowed layers are $3\le k\le8$.
+
+\sub{When two pairs can coexist}
+Take representatives $x=(s,t)$ and $y=(s',t')$. Let $a,b,c,d$ count positions where $(s_i,s'_i)$ is $11,10,01,00$, respectively. Let $i$ and $j$ count the disagreements of $t$ with $t'$ in the $11$ and $00$ positions, respectively. Thus $k=a+b$ and $\ell=a+c$.
+
+Positions of type $10$ or $01$ contribute one difference each. In type $11$, turning the second word interchanges the contributions zero and two. In type $00$, turning changes nothing. The two cross-distances for distinct pairs must therefore satisfy
+\begin{equation}
+ b+c+2(i+j)\ge6,\qquad b+c+2(a-i+j)\ge6 . \tag{1}
+\end{equation}
+Since $T$ preserves Hamming distance, these two inequalities cover all four comparisons.
+
+\sub{Features indexed by subsets and matchings}
+Each row $q$ of the table on page 6 specifies integers $u,v,h$, six values $w_3,\ldots,w_8$, and a positive weight $\lambda_q$. Choose disjoint sets $U,V$ of positions with sizes $u,v$. In the remaining positions, choose an unordered matching $M$ of $h$ disjoint unordered edges. Write each edge as $r<z$. Using the indicator function $\ind$, define
+\[
+ \phi_{q,U,V,M}(x)=w_k\,\ind_{U\subseteq S}\,\ind_{V\cap S=\varnothing}
+ (-1)^{\sum_{r\in U\cup V} t_r}
+ \prod_{\{r,z\}\in M,\ r<z}(s_r-s_z).
+\]
+An empty product equals one. Each $u$ is even, so turning $x$ changes the sign factor by $(-1)^u=1$ whenever the indicators are nonzero. Thus the feature is well defined on a half-turn pair.
+
+\sub{A universal inequality}
+Define $F(x,y)=\sum_q\lambda_q \sumM \phi_{q,U,V,M}(x)\phi_{q,U,V,M}(y)$, where the inner sum runs over every legal choice for the row. Row 1 contributes the constant $10{,}000$. For any family $X$ of $N$ half-turn pairs, summing over ordered pairs gives
+\begin{equation}
+ \sum_{x,y\in X}F(x,y)
+ =10{,}000N^2+\sum_{q>1}\lambda_q\sumM
+       \biggl(\sum_{x\in X}\phi_{q,U,V,M}(x)\biggr)^2
+ \ \ge\ 10{,}000N^2 . \tag{2}
+\end{equation}
+This identity establishes the lower bound on the sum for every family. To bound it above we need only the values of $F$ on the diagonal and on pairs satisfying (1).
+\newpage
+
+\lead{04\quad INTEGER VERIFICATION}{Evaluating every compatible case}
+A nonzero feature product needs $U$ in the $11$ positions and $V$ in the $00$ positions. A choice meeting $r$ disagreements contributes sign $(-1)^r$. The two sign sums are therefore $K_u(a,i)$ and $K_v(d,j)$, where
+\[
+ K_m(n,t)=\sum_{r=0}^m(-1)^r\binom{t}{r}\binom{n-t}{m-r}.
+\]
+Out-of-range binomial coefficients are zero.
+
+\sub{Counting the matchings}
+An edge in $M$ contributes $+1$ if it joins types $11$ and $00$, and $-1$ if it joins types $10$ and $01$. All other edges contribute zero. With $A,B,C,D$ positions left in these four classes, the matching sum is
+\[
+ H_h(A,B,C,D)=\sum_{r=0}^{h}(-1)^r r!(h-r)!
+ \binom{A}{h-r}\binom{D}{h-r}\binom{B}{r}\binom{C}{r}.
+\]
+Here $r$ counts the negative edges. The factorials count the two bijections between the selected endpoints. After choosing $U,V$, only the class sizes matter. It follows that
+\begin{equation}
+ F(x,y)=\sum_{q:\,u\le a,\ v\le d}
+ \lambda_q\,w_{a+b}w_{a+c}\, K_u(a,i)K_v(d,j)\,
+ H_h(a-u,b,c,d-v). \tag{3}
+\end{equation}
+
+\sub{Exhaustive integer checks}
+For the diagonal use $(a,b,c,d,i,j)=(k,0,0,8-k,0,0)$. For distinct half-turn pairs, loop over all nonnegative $a,b,c,d$ summing to eight with $a+b,a+c\ge3$. Loop over $0\le i\le a$ and $0\le j\le d$ and keep every tuple satisfying (1). No further symmetry reduction is required.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+$k$ & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+$F(x,x)$ & 1,219,250 & \textbf{1,219,325} & 1,219,296 & 1,178,692 & 1,192,706 & 1,201,162\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The largest value over all \textbf{429 admissible off-diagonal tuples} is $-6$. Combining this with (2) gives
+\[
+ 10{,}000N^2\le \sum_{x,y\in X}F(x,y)
+ \le 1{,}219{,}325N-6N(N-1) \le 1{,}219{,}325N.
+\]
+For $N>0$, division yields $N\le121.9325$. Thus $2p=N\le121$ and $p\le60$, which proves the theorem together with page 2. \squ
+
+\sub{Second implementation}
+The C++ check permutes positions and complements both cells of selected positions in both words. This preserves every distance and just relabels the feature products, with any sign changes cancelling. The first word can thus be fixed at $t=0$ with the first $k$ entries of $s$ equal to one. For all six choices of $k$, the program considers every second word and sums over actual subsets and edges. Across 263,700 compatible comparisons, all 429 scores and their multiplicities agree with the count by type.
+\newpage
+
+\lead{05\quad STRUCTURAL CHECK}{Why the full code loses 16 words}
+The following independent argument verifies the obstruction at 64 markers. It is unnecessary for the sharper certificate on pages 3--4.
+
+\sub{Equality at 256 forces uniform low-order moments}
+Let $C$ be any nonempty binary code of length 16 and minimum distance at least six. Define
+\[
+ P(d)=560K_0+560K_1+168K_2+96K_3+15K_4+13K_{12}+16K_{13},
+ \qquad K_j=K_j(16,d).
+\]
+Direct substitution gives $P(0)=143{,}360$ and the following values.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
+\toprule
+$d$ &6&7&8&9&10&11&12&13&14&15&16\\
+\midrule
+$P(d)$ &0&$-420$&0&$-420$&0&$-420$&$-3584$&$-5028$&$-7168$&$-18340$&0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For any $j$, summing over the $j$-subsets $A$ of the 16 cell indices gives
+\[
+ \sum_{x,y\in C} K_j(16,\HH(x,y))
+ =\sum_{|A|=j}\left(\sum_{x\in C}(-1)^{\sum_{a\in A}x_a}\right)^2\ge0 .
+\]
+Indeed a subset contributes sign $(-1)^r$ when it meets the differing cells in $r$ places. Applying this identity to $P$ gives $560|C|^2\le143{,}360|C|$, hence $|C|\le256$.
+
+At equality all off-diagonal distances belong to $\{6,8,10,16\}$ and every inner sum for $1\le j\le4$ vanishes. All codewords have the same parity since every distance is even.
+
+\sub{Apply the half-turn}
+Assume $|C|=256$ and $T(C)=C$. Choose $x$ uniformly in $C$ and let $k$ count the opposite cell pairs that disagree. For opposite cells $a,b$, the disagreement indicator is $(1-(-1)^{x_a+x_b})/2$. Its mean is $1/2$ by the vanishing sums of order two. Two distinct indicators have covariance zero by the sums of orders two and four. Thus $\mathbb{E}k=4$ and $\mathbb{E}(k-4)^2=2$.
+
+Since $2k=\HH(x,Tx)$, we have $k\in\{0,3,4,5,8\}$. Its parity equals the parity of the word. Odd parity would force $k=3$ or $5$ throughout, giving second central moment one. Thus $k\in\{0,4,8\}$. The mean makes the probabilities at zero and eight equal. Their sum is $2/16=1/8$, so exactly $256/16=16$ words satisfy $Tx=x$. \squ
+
+\sub{References}
+{\small [1] V. Quesada Conejero, R. Mu\~noz-Salinas, F. J. Romero-Ramirez and S. Garrido-Jurado. \emph{Maximizing Inter-Marker Distance in Square Fiducial Marker Dictionary Generation}. Journal of Imaging 12(11), 538 (2026), \S\S 3, 6.1--6.2. \href{https://doi.org/10.3390/jimaging12110538}{doi.org/10.3390/jimaging12110538}\par
+[2] N. I. Gillespie and C. E. Praeger. \emph{New characterisations of the Nordstrom--Robinson codes}. Bulletin of the London Mathematical Society (2017), \S 2.1. \href{https://doi.org/10.1112/blms.12016}{doi.org/10.1112/blms.12016}\par}
+\newpage
+
+\lead{06\quad REPRODUCTION}{The integer certificate}
+Read rows 1--24 down the left and 25--47 down the right. Each row specifies $(u,v,h)$, the vector $(w_3,\ldots,w_8)$, and the scale $\lambda_q$. All scales are positive and every $u$ is even. The first row supplies the constant in (2).
+\par\smallskip
+\includegraphics[width=\linewidth,height=427pt]{table.pdf}
+\sub{Reproduce the result}
+Run \nn{python3 verify.py} in the package. The second check uses \nn{crosscheck.cpp}. Numerical optimization found the coefficients. Both checkers use only integers and require no solver.
+
+\note{Status\quad Computer-assisted proof with two implementations. No formal proof-assistant verification, external review or claim of publication priority is asserted.}
+\end{document}

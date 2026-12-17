@@ -1,0 +1,13 @@
+.lake/
+*.olean
+*.ilean
+*.olean.*
+*.trace
+*.c.o
+__pycache__/
+*.pyc
+evidence/crosscheck
+evidence/note/*.pdf
+evidence/note/*.aux
+evidence/note/*.out
+evidence/note/*.log
