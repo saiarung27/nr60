@@ -217,11 +217,12 @@ Since $2k=\HH(x,Tx)$, we have $k\in\{0,3,4,5,8\}$. Its parity equals the parity 
 \newpage
 
 \lead{06\quad REPRODUCTION}{The integer certificate}
-Read rows 1--24 down the left and 25--47 down the right. Each row specifies $(u,v,h)$, the vector $(w_3,\ldots,w_8)$, and the scale $\lambda_q$. All scales are positive and every $u$ is even. The first row supplies the constant in (2).
+Rows 1--24 appear on the left and 25--47 on the right. Each gives $(u,v,h)$, $(w_3,\ldots,w_8)$ and $\lambda_q>0$. Every $u$ is even. Row 1 supplies the constant in (2).
 \par\smallskip
-\includegraphics[width=\linewidth,height=427pt]{table.pdf}
+\includegraphics[width=\linewidth,height=408pt]{table.pdf}
 \sub{Reproduce the result}
-Run \nn{python3 verify.py} in the package. The second check uses \nn{crosscheck.cpp}. Numerical optimization found the coefficients. Both checkers use only integers and require no solver.
+Run \nn{python3 verify.py} in the package. A numerical search found the coefficients. Both this script and \nn{crosscheck.cpp} verify them using only integers.
 
-\note{Formal check\quad Lean 4.19.0 proves \nn{NR60.optimal} for rotations only. Its ordered selections multiply each term by $u!v!2^h h!$ before rescaling, giving $576F$. It uses the sufficient diagonal cap $122\cdot5{,}760{,}000-1$. The separate calculation on page 5 is outside this theorem.}
+\note{\textbf{Formal check.} Lean 4.19.0 proves \nn{NR60.optimal} for rotations only. Ordered choices count each term $u!v!2^h h!$ times. Rescaling gives $576F$ with diagonal cap $122\cdot5{,}760{,}000-1$. The argument on page 5 is separate.}
+\note{\textbf{Disclosure.} Substantial AI assistance was used to reconstruct the dictionary, find the certificate, formalize the proof in Lean, develop the software and draft this note.}
 \end{document}
