@@ -1,0 +1,18 @@
+Processing /tmp/tmp.6lYWGGsjQB/src
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: nr60
+  Building wheel for nr60 (pyproject.toml): started
+  Building wheel for nr60 (pyproject.toml): finished with status 'done'
+  Created wheel for nr60: filename=nr60-0.1.0-py3-none-any.whl size=5743 sha256=819541f1dd010ec00e41ae930001e02591763deca9b3c1c17dcca7fce4cf4498
+  Stored in directory: /tmp/pip-ephem-wheel-cache-tevxyn3u/wheels/8c/e2/d3/50de16bfc8276a095710b0d3b3c31bdd54a59b8effa6c235c9
+Successfully built nr60
+Installing collected packages: nr60
+Successfully installed nr60-0.1.0
+65536 payloads, Python radii 0/1/2 and OpenCV radius 2 agree on ID, rotation or rejection.
+
+** (inkscape:3590): WARNING **: 21:01:55.535: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.
+Reference API errors, 60 standalone SVGs and all 60 rasterized PDF and SVG positions passed.
+Synthetic image benchmark reproduced.
+AprilTag 3 passed 32880 rendered ID and error-count checks.
+NR60 ROBOTICS PASS

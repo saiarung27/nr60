@@ -1,0 +1,16 @@
+partial: _private.NR60.Witness.0.NR60.front._unsafe_rec
+axiom(unsafe=true): List.mapTR.loop._at.NR60.dist._spec_1
+partial: NR60.pop._unsafe_rec
+partial: NR60.separated._unsafe_rec
+partial: NR60.pack._unsafe_rec
+axiom(unsafe=true): List.mapTR.loop._at.NR60.witness._spec_1
+axiom(unsafe=true): List.mapTR.loop._at.NR60.cells._spec_1
+axiom(unsafe=true): List.sum._at.NR60.dist._spec_2
+partial: NR60.edges._unsafe_rec
+axiom(unsafe=true): List.sum._at.NR60.total._spec_1
+axiom(unsafe=true): List.flatMapTR.go._at.NR60.views._spec_1
+partial: NR60.slots._unsafe_rec
+axiom(unsafe=true): List.flatMapTR.go._at.NR60.reps._spec_1
+partial: NR60.count._unsafe_rec
+axiom(unsafe=true): List.mapTR.loop._at.NR60.countDiff._spec_1
+axiom(unsafe=true): List.mapTR.loop._at.NR60.level._spec_1

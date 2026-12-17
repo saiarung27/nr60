@@ -1,0 +1,6 @@
+negative tag, black surround to image edge (white tag on black material): detected 60/60, wrong ID 56
+negative tag, 1-cell black ring, then white page: detected 0/60, wrong ID 0
+negative tag, 2-cell black ring, then white page: detected 60/60, wrong ID 56
+negative tag, 1-cell black ring, then mid gray: detected 0/60, wrong ID 0
+negative tag alone on mid gray: detected 60/60, wrong ID 56
+negative tag, black surround, 1.5x blur: detected 60/60, wrong ID 56

@@ -1,0 +1,36 @@
+NR60 | OpenCV r0 | negative, 1-cell black quiet zone                        own ID   0/500  wrong ID at marker   0/500
+NR60 | OpenCV r1 | negative, 1-cell black quiet zone                        own ID   0/500  wrong ID at marker   6/500
+NR60 | OpenCV r2 | negative, 1-cell black quiet zone                        own ID   0/500  wrong ID at marker  67/500
+NR60 | native bits1 | negative, 1-cell black quiet zone                     own ID   0/500  wrong ID at marker   3/500
+NR60 | native bits2 | negative, 1-cell black quiet zone                     own ID   0/500  wrong ID at marker  32/500
+NR60 | OpenCV r0 | negative on dark card (2-cell black surround)            own ID   2/500  wrong ID at marker  63/500
+NR60 | OpenCV r1 | negative on dark card (2-cell black surround)            own ID   5/500  wrong ID at marker 118/500
+NR60 | OpenCV r2 | negative on dark card (2-cell black surround)            own ID   8/500  wrong ID at marker 240/500
+NR60 | native bits1 | negative on dark card (2-cell black surround)         own ID   1/500  wrong ID at marker   1/500
+NR60 | native bits2 | negative on dark card (2-cell black surround)         own ID   1/500  wrong ID at marker  17/500
+NR60 | OpenCV r0 | negative, no quiet zone                                  own ID   0/500  wrong ID at marker   0/500
+NR60 | OpenCV r1 | negative, no quiet zone                                  own ID   0/500  wrong ID at marker   0/500
+NR60 | OpenCV r2 | negative, no quiet zone                                  own ID   1/500  wrong ID at marker   7/500
+NR60 | native bits1 | negative, no quiet zone                               own ID   0/500  wrong ID at marker   4/500
+NR60 | native bits2 | negative, no quiet zone                               own ID   0/500  wrong ID at marker  14/500
+ArUco4x4_50 | OpenCV r0 | negative, 1-cell black quiet zone                 own ID   0/500  wrong ID at marker   0/500
+ArUco4x4_50 | OpenCV r1 | negative, 1-cell black quiet zone                 own ID   0/500  wrong ID at marker   6/500
+ArUco4x4_50 | OpenCV r0 | negative on dark card (2-cell black surround)     own ID   0/500  wrong ID at marker   0/500
+ArUco4x4_50 | OpenCV r1 | negative on dark card (2-cell black surround)     own ID   2/500  wrong ID at marker  13/500
+ArUco4x4_50 | OpenCV r0 | negative, no quiet zone                           own ID   0/500  wrong ID at marker   0/500
+ArUco4x4_50 | OpenCV r1 | negative, no quiet zone                           own ID   0/500  wrong ID at marker   0/500
+AprilTag16h5 | OpenCV r0 | negative, 1-cell black quiet zone                own ID   0/500  wrong ID at marker   0/500
+AprilTag16h5 | OpenCV r1 | negative, 1-cell black quiet zone                own ID   0/500  wrong ID at marker   0/500
+AprilTag16h5 | OpenCV r2 | negative, 1-cell black quiet zone                own ID   0/500  wrong ID at marker  64/500
+AprilTag16h5 | native bits1 | negative, 1-cell black quiet zone             own ID   0/500  wrong ID at marker   0/500
+AprilTag16h5 | native bits2 | negative, 1-cell black quiet zone             own ID   0/500  wrong ID at marker  14/500
+AprilTag16h5 | OpenCV r0 | negative on dark card (2-cell black surround)    own ID   0/500  wrong ID at marker   1/500
+AprilTag16h5 | OpenCV r1 | negative on dark card (2-cell black surround)    own ID   0/500  wrong ID at marker   6/500
+AprilTag16h5 | OpenCV r2 | negative on dark card (2-cell black surround)    own ID   7/500  wrong ID at marker 109/500
+AprilTag16h5 | native bits1 | negative on dark card (2-cell black surround) own ID   0/500  wrong ID at marker   1/500
+AprilTag16h5 | native bits2 | negative on dark card (2-cell black surround) own ID   0/500  wrong ID at marker   5/500
+AprilTag16h5 | OpenCV r0 | negative, no quiet zone                          own ID   0/500  wrong ID at marker   0/500
+AprilTag16h5 | OpenCV r1 | negative, no quiet zone                          own ID   0/500  wrong ID at marker   0/500
+AprilTag16h5 | OpenCV r2 | negative, no quiet zone                          own ID   0/500  wrong ID at marker   5/500
+AprilTag16h5 | native bits1 | negative, no quiet zone                       own ID   0/500  wrong ID at marker   0/500
+AprilTag16h5 | native bits2 | negative, no quiet zone                       own ID   0/500  wrong ID at marker   3/500

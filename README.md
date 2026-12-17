@@ -18,6 +18,8 @@ The [robotics package](robotics/README.md) includes a Python encoder and decoder
 
 The image detector defaults to one corrected cell. Allowing two accepts about half of all uniformly random 16-bit payloads once a border has been found. See the [test conditions](robotics/README.md#controlled-image-comparison) before choosing a threshold.
 
+An independent review found that an inverted (white-on-black) print can decode as a different ID, and that NR60 accepts more background in real photos than AprilTag 16h5. See the [hazards](robotics/README.md#hazards-found-in-review) before printing or deploying.
+
 ## Reproduce
 
 From the repository root on Linux with Lean 4.19.0, Lake, Python 3.10+, a C++17 compiler, Bash and GNU coreutils, run

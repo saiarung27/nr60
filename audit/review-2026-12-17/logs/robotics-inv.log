@@ -1,0 +1,18 @@
+detectInvertedMarker default: False
+radius 0: inverted prints detected 60/60, as their own ID 4; first: [(0, [35]), (1, [54]), (2, [41]), (3, [37])]
+radius 1: inverted prints detected 60/60, as their own ID 4; first: [(0, [35]), (1, [54]), (2, [41]), (3, [37])]
+radius 2: inverted prints detected 60/60, as their own ID 4; first: [(0, [35]), (1, [26]), (2, [6]), (3, [26])]
+quad for inverted ID0: [[99.0, 100.0], [19.0, 99.0], [20.0, 19.0], [100.0, 20.0]]
+inverted print padded with white page: 60 detected
+AprilTag inverted lines with hits: [(41, '1 27 2 95.40 59.45')]
+random-block clutter (no tag-shaped patches), 300 scenes, total detections: {'NR60 r0': 0, 'NR60 r1': 1, 'NR60 r2': 85, 'ArUco 4x4_50 r0': 0, 'ArUco 4x4_50 r1': 8, 'AprilTag 16h5 r0': 0, 'AprilTag 16h5 r1': 2, 'AprilTag 16h5 r2': 16, 'NR60 native AprilTag bits 0': 16, 'NR60 native AprilTag bits 1': 186, 'NR60 native AprilTag bits 2': 2148}
+NR60: views whose bitwise complement is also a view: 240/240; inverted prints read at radius 0: 60/60, as own ID 4, as the complement's ID 60
+ArUco 4x4_50: views whose bitwise complement is also a view: 0/200; inverted prints read at radius 0: 0/50, as own ID 0, as the complement's ID 0
+AprilTag 16h5: views whose bitwise complement is also a view: 0/120; inverted prints read at radius 0: 0/30, as own ID 0, as the complement's ID 0
+native AprilTag 3.4.5 NR60 bits 0: 16 detections in 300 random-block scenes
+native AprilTag 3.4.5 NR60 bits 1: 186 detections in 300 random-block scenes
+native AprilTag 3.4.5 NR60 bits 2: 2148 detections in 300 random-block scenes
+native AprilTag 3.4.5 tag16h5 bits 0: 5 detections in 300 random-block scenes
+native AprilTag 3.4.5 tag16h5 bits 1: 95 detections in 300 random-block scenes
+native AprilTag 3.4.5 tag16h5 bits 2: 867 detections in 300 random-block scenes
+identify on a clockwise-turned view -> (found, right id, rotation): {0: [(True, True, 0)], 1: [(True, True, 3)], 2: [(True, True, 2)], 3: [(True, True, 1)]}

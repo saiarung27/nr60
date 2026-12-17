@@ -1,0 +1,13 @@
+WORDS == evidence/markers.txt order: True
+package rotate == independent clockwise (all 65536): True
+bit0 -> bit 3 (clockwise sends top-left to top-right = bit 3)
+views distinct: 240 min dist: 6
+accepted payloads r0/r1/r2: {0: 240, 1: 4080, 2: 32880} inconsistent hits: 0
+all 32,880 views+masks decode correctly: True
+3-flip errors decoded to a WRONG id/turn at r=2: 0/134400
+YAML: 60 markers, white=1, row-major, witness order: True | maxCorrectionBits 2
+nr60.h codes == (1=white) bits read at (bit_x,bit_y), MSB first: True | cells cover 4x4 once: True
+4-bit code shift == a grid quarter turn: True
+AprilTag-side 240 rotated codes distinct: True min dist: 6
+SVG: 60 black squares 18mm, payload == witness in label order: True
+PDF render: payload == witness by position: True | border black, margin white: True | page 2101x2971px

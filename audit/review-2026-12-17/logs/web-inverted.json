@@ -1,0 +1,182 @@
+{
+ "NR60 | OpenCV r0 | negative, 1-cell black quiet zone": [
+  500,
+  0,
+  0
+ ],
+ "NR60 | OpenCV r1 | negative, 1-cell black quiet zone": [
+  500,
+  0,
+  6
+ ],
+ "NR60 | OpenCV r2 | negative, 1-cell black quiet zone": [
+  500,
+  0,
+  67
+ ],
+ "NR60 | native bits1 | negative, 1-cell black quiet zone": [
+  500,
+  0,
+  3
+ ],
+ "NR60 | native bits2 | negative, 1-cell black quiet zone": [
+  500,
+  0,
+  32
+ ],
+ "NR60 | OpenCV r0 | negative on dark card (2-cell black surround)": [
+  500,
+  2,
+  63
+ ],
+ "NR60 | OpenCV r1 | negative on dark card (2-cell black surround)": [
+  500,
+  5,
+  118
+ ],
+ "NR60 | OpenCV r2 | negative on dark card (2-cell black surround)": [
+  500,
+  8,
+  240
+ ],
+ "NR60 | native bits1 | negative on dark card (2-cell black surround)": [
+  500,
+  1,
+  1
+ ],
+ "NR60 | native bits2 | negative on dark card (2-cell black surround)": [
+  500,
+  1,
+  17
+ ],
+ "NR60 | OpenCV r0 | negative, no quiet zone": [
+  500,
+  0,
+  0
+ ],
+ "NR60 | OpenCV r1 | negative, no quiet zone": [
+  500,
+  0,
+  0
+ ],
+ "NR60 | OpenCV r2 | negative, no quiet zone": [
+  500,
+  1,
+  7
+ ],
+ "NR60 | native bits1 | negative, no quiet zone": [
+  500,
+  0,
+  4
+ ],
+ "NR60 | native bits2 | negative, no quiet zone": [
+  500,
+  0,
+  14
+ ],
+ "ArUco4x4_50 | OpenCV r0 | negative, 1-cell black quiet zone": [
+  500,
+  0,
+  0
+ ],
+ "ArUco4x4_50 | OpenCV r1 | negative, 1-cell black quiet zone": [
+  500,
+  0,
+  6
+ ],
+ "ArUco4x4_50 | OpenCV r0 | negative on dark card (2-cell black surround)": [
+  500,
+  0,
+  0
+ ],
+ "ArUco4x4_50 | OpenCV r1 | negative on dark card (2-cell black surround)": [
+  500,
+  2,
+  13
+ ],
+ "ArUco4x4_50 | OpenCV r0 | negative, no quiet zone": [
+  500,
+  0,
+  0
+ ],
+ "ArUco4x4_50 | OpenCV r1 | negative, no quiet zone": [
+  500,
+  0,
+  0
+ ],
+ "AprilTag16h5 | OpenCV r0 | negative, 1-cell black quiet zone": [
+  500,
+  0,
+  0
+ ],
+ "AprilTag16h5 | OpenCV r1 | negative, 1-cell black quiet zone": [
+  500,
+  0,
+  0
+ ],
+ "AprilTag16h5 | OpenCV r2 | negative, 1-cell black quiet zone": [
+  500,
+  0,
+  64
+ ],
+ "AprilTag16h5 | native bits1 | negative, 1-cell black quiet zone": [
+  500,
+  0,
+  0
+ ],
+ "AprilTag16h5 | native bits2 | negative, 1-cell black quiet zone": [
+  500,
+  0,
+  14
+ ],
+ "AprilTag16h5 | OpenCV r0 | negative on dark card (2-cell black surround)": [
+  500,
+  0,
+  1
+ ],
+ "AprilTag16h5 | OpenCV r1 | negative on dark card (2-cell black surround)": [
+  500,
+  0,
+  6
+ ],
+ "AprilTag16h5 | OpenCV r2 | negative on dark card (2-cell black surround)": [
+  500,
+  7,
+  109
+ ],
+ "AprilTag16h5 | native bits1 | negative on dark card (2-cell black surround)": [
+  500,
+  0,
+  1
+ ],
+ "AprilTag16h5 | native bits2 | negative on dark card (2-cell black surround)": [
+  500,
+  0,
+  5
+ ],
+ "AprilTag16h5 | OpenCV r0 | negative, no quiet zone": [
+  500,
+  0,
+  0
+ ],
+ "AprilTag16h5 | OpenCV r1 | negative, no quiet zone": [
+  500,
+  0,
+  0
+ ],
+ "AprilTag16h5 | OpenCV r2 | negative, no quiet zone": [
+  500,
+  0,
+  5
+ ],
+ "AprilTag16h5 | native bits1 | negative, no quiet zone": [
+  500,
+  0,
+  0
+ ],
+ "AprilTag16h5 | native bits2 | negative, no quiet zone": [
+  500,
+  0,
+  3
+ ]
+}

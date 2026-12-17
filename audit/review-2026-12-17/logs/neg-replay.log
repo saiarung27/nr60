@@ -1,0 +1,39 @@
+=== run3
+⚠ [12/13] Built NR60
+warning: ././././NR60.lean:7:8: declaration uses 'sorry'
+Build completed successfully.
+build exit=0
+kernel replay passed for NR60.witness_valid
+kernel replay passed for NR60.verified
+kernel replay passed for NR60.upper
+kernel replay passed for NR60.optimal
+kernel replay passed for NR60.no_larger
+project declarations collected: 574
+replay exit=0
+NR60.upper (D : List Grid) (h : Valid D) : D.length ≤ 60
+NR60.optimal : (∃ D, Valid D ∧ D.length = 60) ∧ ∀ (D : List Grid), Valid D → D.length ≤ 60
+'NR60.upper' depends on axioms: [propext, sorryAx, Quot.sound]
+'NR60.optimal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+=== run4
+Build completed successfully.
+build exit=0
+uncaught exception: unexpected axiom NR60.cheat
+replay exit=1
+NR60.upper (D : List Grid) (h : Valid D) : D.length ≤ 60
+NR60.optimal : (∃ D, Valid D ∧ D.length = 60) ∧ ∀ (D : List Grid), Valid D → D.length ≤ 60
+'NR60.upper' depends on axioms: [propext, NR60.cheat, Quot.sound]
+'NR60.optimal' depends on axioms: [propext, Classical.choice, NR60.cheat, Quot.sound]
+=== run5
+Build completed successfully.
+build exit=0
+NR60.Features: 85 declarations checked
+NR60.Geometry: 36 declarations checked
+NR60.Certificate: 34 declarations checked
+NR60.Enumeration: 27 declarations checked
+NR60.Checks: 105 declarations checked
+uncaught exception: (kernel) (interpreter) unknown declaration 'NR60.nd_len._nativeDecide_1'
+replay exit=1
+NR60.upper (D : List Grid) (h : Valid D) : D.length ≤ 60
+NR60.optimal : (∃ D, Valid D ∧ D.length = 60) ∧ ∀ (D : List Grid), Valid D → D.length ≤ 60
+'NR60.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NR60.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]

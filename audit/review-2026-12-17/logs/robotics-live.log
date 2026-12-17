@@ -1,0 +1,16 @@
+images: 167280 (60 IDs x 4 clockwise image turns x all masks of weight 0..3)
+OpenCV generateImageMarker payload (black) == witness bits, ID order: True
+AprilTag 3.4.5 bits=2: weight<=2 correct id+hamming 32880/32880; weight 3: rejected 134400, wrong id 0, other 0; corner p0 turns clockwise with the image: True (167280 lines, 31s) []
+Package decode of a clockwise-turned image reports (id, turns, 0): True
+OpenCV 4.11 radius 0: {'correct': 240, 'wrong': 0, 'reject': 32640, 'expect_reject_but_hit': 0, 'miss': 0}; corner 0 = marker top-left turns clockwise with the image: True
+OpenCV 4.11 radius 1: {'correct': 4080, 'wrong': 0, 'reject': 28800, 'expect_reject_but_hit': 0, 'miss': 0}; corner 0 = marker top-left turns clockwise with the image: True
+OpenCV 4.11 radius 2: {'correct': 32880, 'wrong': 0, 'reject': 134400, 'expect_reject_but_hit': 0, 'miss': 0}; corner 0 = marker top-left turns clockwise with the image: True
+  (45s)
+Inverted prints detected (should be 0): OpenCV 60 AprilTag 1
+random interiors, OpenCV radius 0: accepted 87/20000 = 0.0043; exact rate 240/65536 = 0.0037
+random interiors, OpenCV radius 1: accepted 1263/20000 = 0.0631; exact rate 4080/65536 = 0.0623
+random interiors, OpenCV radius 2: accepted 10089/20000 = 0.5044; exact rate 32880/65536 = 0.5017
+random interiors, AprilTag bits 0: accepted 87/20000 = 0.0043; exact rate 0.0037
+random interiors, AprilTag bits 1: accepted 1263/20000 = 0.0631; exact rate 0.0623
+random interiors, AprilTag bits 2: accepted 10089/20000 = 0.5044; exact rate 0.5017
+synthetic clutter, 300 scenes 640x480 with random blocks and random tag-shaped patches, detections: {'NR60 OpenCV r0': 3, 'NR60 OpenCV r1': 84, 'NR60 OpenCV r2': 794, 'ArUco 4x4_50 default params': 6, 'AprilTag 16h5 (OpenCV) default params': 4, 'NR60 AprilTag bits 0': 10, 'NR60 AprilTag bits 1': 271, 'NR60 AprilTag bits 2': 2656}

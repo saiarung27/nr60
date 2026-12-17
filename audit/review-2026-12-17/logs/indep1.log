@@ -1,0 +1,19 @@
+markers.txt words: 60  Witness.lean codes: 60  identical lists: True
+rot sends cell (0,0) to [(0, 3)] (clockwise if (0,3))
+views: 240 distinct: 240 pairs: 28680 min distance: 6 histogram: {6: 12544, 8: 3472, 10: 12544, 16: 120}
+within-marker pairs: 360 {6: 64, 8: 224, 10: 64, 16: 8}
+Witness.lean packed list equals reviewer packing: True 240
+certificate rows: 46
+histograms of size 8: 1287  admissible: 429  diagonal: 6
+max admissible score: -3456 at (1, 1, 2, 2, 0, 2)
+diagonal scores: [691869312, 686998656, 678926592, 702314496, 702331200, 702288000]
+max diagonal: 702331200  122*5760000 = 702720000  slack = 388799  implied bound on 2|D|: 121
+cases.csv rows: 429 sum of multiplicities: 263700
+expected-transcript diagonals x 576: [702288000, 702331200, 702314496, 678926592, 686998656, 691869312]
+reviewer diagonals for k=3..8: [702288000, 702331200, 702314496, 678926592, 686998656, 691869312]
+admissible histograms not matching cases.csv x 576: 0
+random pairs where histogram metrics disagree with direct distances: 0
+PSD sample 0: n=400 symmetric=True min eigenvalue=-3.754e-07 max=2.564e+09 rel=-1.46e-16
+PSD sample 1: n=400 symmetric=True min eigenvalue=-3.918e-07 max=2.812e+09 rel=-1.39e-16
+PSD sample 2: n=400 symmetric=True min eigenvalue=-4.639e-07 max=2.754e+09 rel=-1.68e-16
+Valid(witness) by direct evaluation of the Lean definition: True

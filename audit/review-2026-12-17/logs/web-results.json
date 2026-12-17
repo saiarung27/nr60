@@ -1,0 +1,1361 @@
+{
+ "datasets": {
+  "BSDS500": {
+   "images": 500,
+   "source": "github.com/BIDS/BSDS500 @ a04b7c6 (Jan 2013 BSDS500 mirror), train+val+test, 481x321 or 321x481"
+  },
+  "real_marker_photos": {
+   "images": 38,
+   "files": [
+    "test_image.png",
+    "test_image_multiple_01.png",
+    "test_image_multiple_02.png",
+    "test_image_multiple_03.png",
+    "test_image_multiple_04.png",
+    "test_image_multiple_05.png",
+    "test_image_multiple_06.png",
+    "test_image_multiple_07.png",
+    "test_image_multiple_08.png",
+    "test_image_multiple_09.png",
+    "test_image_multiple_10.png",
+    "test_image_rotation_-10.png",
+    "test_image_rotation_-20.png",
+    "test_image_rotation_-30.png",
+    "test_image_rotation_-40.png",
+    "test_image_rotation_-50.png",
+    "test_image_rotation_-60.png",
+    "test_image_rotation_-70.png",
+    "test_image_rotation_0.png",
+    "test_image_rotation_10.png",
+    "test_image_rotation_20.png",
+    "test_image_rotation_30.png",
+    "test_image_rotation_40.png",
+    "test_image_rotation_50.png",
+    "test_image_rotation_60.png",
+    "test_image_rotation_70.png",
+    "33369213973_9d9bb4cc96_c.jpg",
+    "34085369442_304b6bafd9_c.jpg",
+    "34139872896_defdb2f8d9_c.jpg",
+    "chocclusion_original.jpg",
+    "choriginal.jpg",
+    "diamondmarkers.jpg",
+    "failmask9.png",
+    "gboriginal.jpg",
+    "recover.png",
+    "regression_2492.png",
+    "regression_3192.png",
+    "singlemarkersoriginal.jpg"
+   ]
+  }
+ },
+ "falsehits_BSDS500": {
+  "AprilTag16h5 OpenCV r0 x1": {
+   "detections": 0,
+   "images_with_hit": 0
+  },
+  "AprilTag16h5 OpenCV r0 x2": {
+   "detections": 0,
+   "images_with_hit": 0
+  },
+  "AprilTag16h5 OpenCV r1 x1": {
+   "detections": 2,
+   "images_with_hit": 2
+  },
+  "AprilTag16h5 OpenCV r1 x2": {
+   "detections": 4,
+   "images_with_hit": 4
+  },
+  "AprilTag16h5 OpenCV r2 x1": {
+   "detections": 35,
+   "images_with_hit": 32
+  },
+  "AprilTag16h5 OpenCV r2 x2": {
+   "detections": 54,
+   "images_with_hit": 48
+  },
+  "AprilTag16h5 native bits0 x1": {
+   "detections": 4,
+   "images_with_hit": 4
+  },
+  "AprilTag16h5 native bits0 x2": {
+   "detections": 5,
+   "images_with_hit": 5
+  },
+  "AprilTag16h5 native bits1 x1": {
+   "detections": 54,
+   "images_with_hit": 51
+  },
+  "AprilTag16h5 native bits1 x2": {
+   "detections": 134,
+   "images_with_hit": 116
+  },
+  "AprilTag16h5 native bits2 x1": {
+   "detections": 508,
+   "images_with_hit": 272
+  },
+  "AprilTag16h5 native bits2 x2": {
+   "detections": 1738,
+   "images_with_hit": 447
+  },
+  "ArUco4x4_50 OpenCV r0 x1": {
+   "detections": 4,
+   "images_with_hit": 4
+  },
+  "ArUco4x4_50 OpenCV r0 x2": {
+   "detections": 3,
+   "images_with_hit": 3
+  },
+  "ArUco4x4_50 OpenCV r1 x1": {
+   "detections": 30,
+   "images_with_hit": 27
+  },
+  "ArUco4x4_50 OpenCV r1 x2": {
+   "detections": 38,
+   "images_with_hit": 33
+  },
+  "NR60 OpenCV r0 x1": {
+   "detections": 5,
+   "images_with_hit": 5
+  },
+  "NR60 OpenCV r0 x2": {
+   "detections": 1,
+   "images_with_hit": 1
+  },
+  "NR60 OpenCV r1 x1": {
+   "detections": 22,
+   "images_with_hit": 21
+  },
+  "NR60 OpenCV r1 x2": {
+   "detections": 21,
+   "images_with_hit": 19
+  },
+  "NR60 OpenCV r2 x1": {
+   "detections": 194,
+   "images_with_hit": 120
+  },
+  "NR60 OpenCV r2 x2": {
+   "detections": 208,
+   "images_with_hit": 120
+  },
+  "NR60 native bits0 x1": {
+   "detections": 6,
+   "images_with_hit": 6
+  },
+  "NR60 native bits0 x2": {
+   "detections": 30,
+   "images_with_hit": 26
+  },
+  "NR60 native bits1 x1": {
+   "detections": 112,
+   "images_with_hit": 95
+  },
+  "NR60 native bits1 x2": {
+   "detections": 460,
+   "images_with_hit": 287
+  },
+  "NR60 native bits2 x1": {
+   "detections": 1401,
+   "images_with_hit": 418
+  },
+  "NR60 native bits2 x2": {
+   "detections": 4928,
+   "images_with_hit": 498
+  }
+ },
+ "real_marker_photos": {
+  "test_image.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 4,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r2": 1,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 0,
+   "NR60 native bits2": 2,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 3,
+   "sanity: native 36h11 bits2": 5,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_multiple_01.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 3,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 3,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 1,
+   "NR60 native bits2": 13,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 6,
+   "sanity: native 36h11 bits2": 6,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_multiple_02.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 1,
+   "NR60 OpenCV r2": 4,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r2": 3,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 2,
+   "NR60 native bits2": 6,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 4,
+   "sanity: native 36h11 bits2": 5,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_multiple_03.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 5,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r2": 4,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 1,
+   "NR60 native bits2": 9,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 1,
+   "AprilTag16h5 native bits2": 3,
+   "sanity: native 36h11 bits2": 6,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_multiple_04.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 4,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r2": 3,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 0,
+   "NR60 native bits2": 7,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 1,
+   "AprilTag16h5 native bits2": 1,
+   "sanity: native 36h11 bits2": 6,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_multiple_05.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 4,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 2,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 1,
+   "NR60 native bits2": 11,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 5,
+   "sanity: native 36h11 bits2": 4,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_multiple_06.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 1,
+   "NR60 OpenCV r2": 3,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 1,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 0,
+   "NR60 native bits2": 3,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 4,
+   "sanity: native 36h11 bits2": 6,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_multiple_07.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 4,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 2,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 1,
+   "NR60 native bits2": 8,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 5,
+   "sanity: native 36h11 bits2": 6,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_multiple_08.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 1,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r2": 1,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 0,
+   "NR60 native bits2": 11,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 1,
+   "AprilTag16h5 native bits2": 5,
+   "sanity: native 36h11 bits2": 3,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_multiple_09.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 4,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 2,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 1,
+   "NR60 native bits2": 5,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 6,
+   "sanity: native 36h11 bits2": 5,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_multiple_10.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 2,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r2": 2,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 0,
+   "NR60 native bits2": 7,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 4,
+   "sanity: native 36h11 bits2": 4,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_rotation_-10.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 1,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 0,
+   "NR60 native bits2": 9,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 6,
+   "sanity: native 36h11 bits2": 1,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_rotation_-20.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 1,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 1,
+   "NR60 native bits2": 10,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 2,
+   "sanity: native 36h11 bits2": 1,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_rotation_-30.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 1,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 2,
+   "NR60 native bits2": 13,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 2,
+   "AprilTag16h5 native bits2": 6,
+   "sanity: native 36h11 bits2": 1,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_rotation_-40.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 1,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 3,
+   "NR60 native bits2": 20,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 1,
+   "AprilTag16h5 native bits2": 7,
+   "sanity: native 36h11 bits2": 1,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_rotation_-50.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 1,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 1,
+   "NR60 native bits1": 3,
+   "NR60 native bits2": 18,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 1,
+   "AprilTag16h5 native bits2": 6,
+   "sanity: native 36h11 bits2": 1,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_rotation_-60.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 1,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 4,
+   "NR60 native bits2": 19,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 7,
+   "sanity: native 36h11 bits2": 1,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_rotation_-70.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 0,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 4,
+   "NR60 native bits2": 22,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 2,
+   "AprilTag16h5 native bits2": 8,
+   "sanity: native 36h11 bits2": 1,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_rotation_0.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 1,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 1,
+   "NR60 native bits2": 12,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 2,
+   "sanity: native 36h11 bits2": 1,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_rotation_10.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 2,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 1,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 0,
+   "NR60 native bits2": 18,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 9,
+   "sanity: native 36h11 bits2": 1,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_rotation_20.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 1,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 1,
+   "NR60 native bits2": 16,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 4,
+   "sanity: native 36h11 bits2": 1,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_rotation_30.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 2,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 3,
+   "NR60 native bits2": 23,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 9,
+   "sanity: native 36h11 bits2": 1,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_rotation_40.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 1,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 3,
+   "NR60 native bits2": 19,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 2,
+   "AprilTag16h5 native bits2": 8,
+   "sanity: native 36h11 bits2": 1,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_rotation_50.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 1,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 1,
+   "NR60 native bits1": 4,
+   "NR60 native bits2": 16,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 1,
+   "AprilTag16h5 native bits2": 3,
+   "sanity: native 36h11 bits2": 1,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_rotation_60.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 0,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 1,
+   "NR60 native bits2": 13,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 8,
+   "sanity: native 36h11 bits2": 1,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "test_image_rotation_70.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 0,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 1,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 3,
+   "NR60 native bits2": 14,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 6,
+   "sanity: native 36h11 bits2": 1,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "33369213973_9d9bb4cc96_c.jpg": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 1,
+   "NR60 OpenCV r2": 24,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r2": 7,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 3,
+   "NR60 native bits2": 13,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 3,
+   "sanity: native 36h11 bits2": 12,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "34085369442_304b6bafd9_c.jpg": {
+   "NR60 OpenCV r0": 1,
+   "NR60 OpenCV r1": 6,
+   "NR60 OpenCV r2": 30,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 2,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 4,
+   "AprilTag16h5 OpenCV r2": 26,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 2,
+   "NR60 native bits2": 31,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 1,
+   "AprilTag16h5 native bits2": 7,
+   "sanity: native 36h11 bits2": 24,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "34139872896_defdb2f8d9_c.jpg": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 4,
+   "NR60 OpenCV r2": 22,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r2": 12,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 0,
+   "NR60 native bits2": 11,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 4,
+   "sanity: native 36h11 bits2": 10,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "chocclusion_original.jpg": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 6,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 2,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 0,
+   "NR60 native bits2": 17,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 4,
+   "sanity: native 36h11 bits2": 0,
+   "sanity: OpenCV 6x6_250": 13
+  },
+  "choriginal.jpg": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 2,
+   "NR60 OpenCV r2": 9,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 2,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r2": 5,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 2,
+   "NR60 native bits2": 10,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 8,
+   "sanity: native 36h11 bits2": 0,
+   "sanity: OpenCV 6x6_250": 17
+  },
+  "diamondmarkers.jpg": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 6,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r2": 3,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 0,
+   "NR60 native bits2": 12,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 1,
+   "AprilTag16h5 native bits2": 10,
+   "sanity: native 36h11 bits2": 0,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "failmask9.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 1,
+   "ArUco4x4_50 OpenCV r0": 1,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 0,
+   "NR60 native bits2": 1,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 0,
+   "sanity: native 36h11 bits2": 0,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "gboriginal.jpg": {
+   "NR60 OpenCV r0": 1,
+   "NR60 OpenCV r1": 3,
+   "NR60 OpenCV r2": 18,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 2,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 3,
+   "AprilTag16h5 OpenCV r2": 7,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 3,
+   "NR60 native bits2": 30,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 3,
+   "AprilTag16h5 native bits2": 16,
+   "sanity: native 36h11 bits2": 0,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "recover.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 2,
+   "NR60 OpenCV r2": 14,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 5,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 4,
+   "NR60 native bits2": 17,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 1,
+   "AprilTag16h5 native bits2": 7,
+   "sanity: native 36h11 bits2": 0,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "regression_2492.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 1,
+   "NR60 OpenCV r2": 3,
+   "ArUco4x4_50 OpenCV r0": 0,
+   "ArUco4x4_50 OpenCV r1": 2,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 1,
+   "NR60 native bits2": 4,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 5,
+   "sanity: native 36h11 bits2": 0,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "regression_3192.png": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 1,
+   "ArUco4x4_50 OpenCV r0": 2,
+   "ArUco4x4_50 OpenCV r1": 2,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 0,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 0,
+   "NR60 native bits2": 0,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 0,
+   "AprilTag16h5 native bits2": 0,
+   "sanity: native 36h11 bits2": 0,
+   "sanity: OpenCV 6x6_250": 0
+  },
+  "singlemarkersoriginal.jpg": {
+   "NR60 OpenCV r0": 0,
+   "NR60 OpenCV r1": 0,
+   "NR60 OpenCV r2": 3,
+   "ArUco4x4_50 OpenCV r0": 1,
+   "ArUco4x4_50 OpenCV r1": 1,
+   "AprilTag16h5 OpenCV r0": 0,
+   "AprilTag16h5 OpenCV r1": 0,
+   "AprilTag16h5 OpenCV r2": 4,
+   "NR60 native bits0": 0,
+   "NR60 native bits1": 0,
+   "NR60 native bits2": 11,
+   "AprilTag16h5 native bits0": 0,
+   "AprilTag16h5 native bits1": 1,
+   "AprilTag16h5 native bits2": 6,
+   "sanity: native 36h11 bits2": 0,
+   "sanity: OpenCV 6x6_250": 6
+  }
+ },
+ "composites": {
+  "backgrounds": 500,
+  "agg": {
+   "NR60 | OpenCV r0 | clean": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 0
+   },
+   "NR60 | OpenCV r1 | clean": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 20
+   },
+   "NR60 | OpenCV r2 | clean": {
+    "n": 500,
+    "correct": 497,
+    "wrong_on_marker": 3,
+    "off_marker_hits": 221
+   },
+   "NR60 | native bits1 | clean": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 3,
+    "off_marker_hits": 280
+   },
+   "NR60 | native bits2 | clean": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 11,
+    "off_marker_hits": 2811
+   },
+   "NR60 | OpenCV r0 | blur": {
+    "n": 500,
+    "correct": 499,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 0
+   },
+   "NR60 | OpenCV r1 | blur": {
+    "n": 500,
+    "correct": 499,
+    "wrong_on_marker": 1,
+    "off_marker_hits": 3
+   },
+   "NR60 | OpenCV r2 | blur": {
+    "n": 500,
+    "correct": 499,
+    "wrong_on_marker": 1,
+    "off_marker_hits": 26
+   },
+   "NR60 | native bits1 | blur": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 120
+   },
+   "NR60 | native bits2 | blur": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 7,
+    "off_marker_hits": 1393
+   },
+   "NR60 | OpenCV r0 | noise": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 1
+   },
+   "NR60 | OpenCV r1 | noise": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 18
+   },
+   "NR60 | OpenCV r2 | noise": {
+    "n": 500,
+    "correct": 495,
+    "wrong_on_marker": 6,
+    "off_marker_hits": 198
+   },
+   "NR60 | native bits1 | noise": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 1,
+    "off_marker_hits": 791
+   },
+   "NR60 | native bits2 | noise": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 14,
+    "off_marker_hits": 7241
+   },
+   "NR60 | OpenCV r0 | dim+shadow": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 0
+   },
+   "NR60 | OpenCV r1 | dim+shadow": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 6
+   },
+   "NR60 | OpenCV r2 | dim+shadow": {
+    "n": 500,
+    "correct": 499,
+    "wrong_on_marker": 1,
+    "off_marker_hits": 56
+   },
+   "NR60 | native bits1 | dim+shadow": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 1,
+    "off_marker_hits": 257
+   },
+   "NR60 | native bits2 | dim+shadow": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 14,
+    "off_marker_hits": 2446
+   },
+   "NR60 | OpenCV r0 | jpeg20": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 2
+   },
+   "NR60 | OpenCV r1 | jpeg20": {
+    "n": 500,
+    "correct": 499,
+    "wrong_on_marker": 1,
+    "off_marker_hits": 32
+   },
+   "NR60 | OpenCV r2 | jpeg20": {
+    "n": 500,
+    "correct": 489,
+    "wrong_on_marker": 13,
+    "off_marker_hits": 295
+   },
+   "NR60 | native bits1 | jpeg20": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 2,
+    "off_marker_hits": 244
+   },
+   "NR60 | native bits2 | jpeg20": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 12,
+    "off_marker_hits": 2721
+   },
+   "NR60 | OpenCV r0 | inverted": {
+    "n": 500,
+    "correct": 0,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 0
+   },
+   "NR60 | OpenCV r1 | inverted": {
+    "n": 500,
+    "correct": 0,
+    "wrong_on_marker": 6,
+    "off_marker_hits": 19
+   },
+   "NR60 | OpenCV r2 | inverted": {
+    "n": 500,
+    "correct": 0,
+    "wrong_on_marker": 68,
+    "off_marker_hits": 215
+   },
+   "NR60 | native bits1 | inverted": {
+    "n": 500,
+    "correct": 0,
+    "wrong_on_marker": 3,
+    "off_marker_hits": 286
+   },
+   "NR60 | native bits2 | inverted": {
+    "n": 500,
+    "correct": 0,
+    "wrong_on_marker": 32,
+    "off_marker_hits": 2862
+   },
+   "NR60 | OpenCV r0 | combined": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 0
+   },
+   "NR60 | OpenCV r1 | combined": {
+    "n": 500,
+    "correct": 499,
+    "wrong_on_marker": 1,
+    "off_marker_hits": 1
+   },
+   "NR60 | OpenCV r2 | combined": {
+    "n": 500,
+    "correct": 496,
+    "wrong_on_marker": 4,
+    "off_marker_hits": 13
+   },
+   "NR60 | native bits1 | combined": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 13,
+    "off_marker_hits": 552
+   },
+   "NR60 | native bits2 | combined": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 92,
+    "off_marker_hits": 5162
+   },
+   "ArUco4x4_50 | OpenCV r0 | clean": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 1
+   },
+   "ArUco4x4_50 | OpenCV r1 | clean": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 33
+   },
+   "ArUco4x4_50 | OpenCV r0 | blur": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 0
+   },
+   "ArUco4x4_50 | OpenCV r1 | blur": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 7
+   },
+   "ArUco4x4_50 | OpenCV r0 | noise": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 3
+   },
+   "ArUco4x4_50 | OpenCV r1 | noise": {
+    "n": 500,
+    "correct": 499,
+    "wrong_on_marker": 1,
+    "off_marker_hits": 24
+   },
+   "ArUco4x4_50 | OpenCV r0 | dim+shadow": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 0
+   },
+   "ArUco4x4_50 | OpenCV r1 | dim+shadow": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 7
+   },
+   "ArUco4x4_50 | OpenCV r0 | jpeg20": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 7
+   },
+   "ArUco4x4_50 | OpenCV r1 | jpeg20": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 58
+   },
+   "ArUco4x4_50 | OpenCV r0 | inverted": {
+    "n": 500,
+    "correct": 0,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 1
+   },
+   "ArUco4x4_50 | OpenCV r1 | inverted": {
+    "n": 500,
+    "correct": 0,
+    "wrong_on_marker": 6,
+    "off_marker_hits": 32
+   },
+   "ArUco4x4_50 | OpenCV r0 | combined": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 1
+   },
+   "ArUco4x4_50 | OpenCV r1 | combined": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 1
+   },
+   "AprilTag16h5 | OpenCV r0 | clean": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 0
+   },
+   "AprilTag16h5 | OpenCV r1 | clean": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 3
+   },
+   "AprilTag16h5 | OpenCV r2 | clean": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 50
+   },
+   "AprilTag16h5 | native bits1 | clean": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 93
+   },
+   "AprilTag16h5 | native bits2 | clean": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 2,
+    "off_marker_hits": 1034
+   },
+   "AprilTag16h5 | OpenCV r0 | blur": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 0
+   },
+   "AprilTag16h5 | OpenCV r1 | blur": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 0
+   },
+   "AprilTag16h5 | OpenCV r2 | blur": {
+    "n": 500,
+    "correct": 499,
+    "wrong_on_marker": 1,
+    "off_marker_hits": 6
+   },
+   "AprilTag16h5 | native bits1 | blur": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 33
+   },
+   "AprilTag16h5 | native bits2 | blur": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 2,
+    "off_marker_hits": 438
+   },
+   "AprilTag16h5 | OpenCV r0 | noise": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 0
+   },
+   "AprilTag16h5 | OpenCV r1 | noise": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 5
+   },
+   "AprilTag16h5 | OpenCV r2 | noise": {
+    "n": 500,
+    "correct": 499,
+    "wrong_on_marker": 1,
+    "off_marker_hits": 54
+   },
+   "AprilTag16h5 | native bits1 | noise": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 323
+   },
+   "AprilTag16h5 | native bits2 | noise": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 7,
+    "off_marker_hits": 3019
+   },
+   "AprilTag16h5 | OpenCV r0 | dim+shadow": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 1
+   },
+   "AprilTag16h5 | OpenCV r1 | dim+shadow": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 1
+   },
+   "AprilTag16h5 | OpenCV r2 | dim+shadow": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 14
+   },
+   "AprilTag16h5 | native bits1 | dim+shadow": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 82
+   },
+   "AprilTag16h5 | native bits2 | dim+shadow": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 4,
+    "off_marker_hits": 837
+   },
+   "AprilTag16h5 | OpenCV r0 | jpeg20": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 0
+   },
+   "AprilTag16h5 | OpenCV r1 | jpeg20": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 9
+   },
+   "AprilTag16h5 | OpenCV r2 | jpeg20": {
+    "n": 500,
+    "correct": 499,
+    "wrong_on_marker": 1,
+    "off_marker_hits": 100
+   },
+   "AprilTag16h5 | native bits1 | jpeg20": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 76
+   },
+   "AprilTag16h5 | native bits2 | jpeg20": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 2,
+    "off_marker_hits": 879
+   },
+   "AprilTag16h5 | OpenCV r0 | inverted": {
+    "n": 500,
+    "correct": 0,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 0
+   },
+   "AprilTag16h5 | OpenCV r1 | inverted": {
+    "n": 500,
+    "correct": 0,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 3
+   },
+   "AprilTag16h5 | OpenCV r2 | inverted": {
+    "n": 500,
+    "correct": 0,
+    "wrong_on_marker": 64,
+    "off_marker_hits": 48
+   },
+   "AprilTag16h5 | native bits1 | inverted": {
+    "n": 500,
+    "correct": 0,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 99
+   },
+   "AprilTag16h5 | native bits2 | inverted": {
+    "n": 500,
+    "correct": 0,
+    "wrong_on_marker": 14,
+    "off_marker_hits": 1063
+   },
+   "AprilTag16h5 | OpenCV r0 | combined": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 0
+   },
+   "AprilTag16h5 | OpenCV r1 | combined": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 0
+   },
+   "AprilTag16h5 | OpenCV r2 | combined": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 0,
+    "off_marker_hits": 2
+   },
+   "AprilTag16h5 | native bits1 | combined": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 3,
+    "off_marker_hits": 206
+   },
+   "AprilTag16h5 | native bits2 | combined": {
+    "n": 500,
+    "correct": 500,
+    "wrong_on_marker": 40,
+    "off_marker_hits": 1968
+   }
+  }
+ },
+ "elapsed_s": 207
+}
