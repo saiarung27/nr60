@@ -12,6 +12,12 @@
 - [Audit results](audit/verified.txt), [theorem dependencies](audit/axioms.txt) and [response to the private review](audit/REVIEW.md).
 - [Research scope and provenance](CLEARANCE.md).
 
+## Try the dictionary
+
+The [robotics package](robotics/README.md) includes a Python encoder and decoder, [OpenCV YAML](robotics/assets/nr60.yml), [AprilTag 3 C header](robotics/assets/nr60.h), [A4 PDF](robotics/assets/NR60-A4.pdf), [A4 SVG](robotics/assets/NR60-A4.svg) and a [synthetic comparison](robotics/benchmark.csv) with ArUco 4×4 50 and AprilTag 16h5. These optional files are tested separately with `bash robotics/test.sh`.
+
+The image detector defaults to one corrected cell. Allowing two accepts about half of all uniformly random 16-bit payloads once a border has been found. See the [test conditions](robotics/README.md#controlled-image-comparison) before choosing a threshold.
+
 ## Reproduce
 
 From the repository root on Linux with Lean 4.19.0, Lake, Python 3.10+, a C++17 compiler, Bash and GNU coreutils, run
