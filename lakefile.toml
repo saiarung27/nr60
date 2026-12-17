@@ -1,6 +1,7 @@
 name = "nr60"
 version = "1.0.0"
 defaultTargets = ["NR60"]
+leanOptions = { warningAsError = true }
 
 [[lean_lib]]
 name = "NR60"

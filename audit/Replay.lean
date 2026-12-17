@@ -9,7 +9,7 @@ def main : IO Unit := do
   let mut items : Std.HashMap Name ConstantInfo := {}
   let mut compilerOnly := 0
   for (nm, ci) in proof.constants do
-    if base.contains nm then continue
+    if base.constants.contains nm then continue
     -- Lean's native replay skips compiler-only declarations. Omit them from
     -- the target environment altogether, and fail on any logical axiom.
     if ci.isUnsafe || ci.isPartial then
@@ -19,11 +19,40 @@ def main : IO Unit := do
     if let .axiomInfo _ := ci then throw (IO.userError s!"unexpected axiom {nm}")
     items := items.insert nm ci
   IO.println s!"compiler-only declarations excluded: {compilerOnly}"
-  let checked ← Lean.Environment.replay items base
-  for (nm, _) in items do
-    unless checked.contains nm do throw (IO.userError s!"unreplayed declaration {nm}")
+  -- Replay modules in import order. Each module has its own namespace for
+  -- generated private match lemmas. Lean 4.19's asynchronous name index
+  -- strips the module prefix, so it cannot span module boundaries. Rebuild
+  -- that wrapper only from the kernel state checked so far, never from proof.
+  let mut checked := base
+  let mut replayed := 0
+  let mut batches : Std.HashMap Name (Std.HashMap Name ConstantInfo) := {}
+  for (nm, ci) in items do
+    let some idx := proof.getModuleIdxFor? nm
+      | throw (IO.userError s!"no source module for {nm}")
+    let modName := proof.header.moduleNames[idx]!
+    let batch := batches.getD modName {}
+    batches := batches.insert modName (batch.insert nm ci)
+  for modName in proof.header.moduleNames do
+    let some batch := batches[modName]? | continue
+    let next ← Lean.Environment.replay batch checked
+    checked := Lean.Environment.ofKernelEnv next.toKernelEnv
+    for (nm, _) in batch do
+      unless checked.constants.contains nm do
+        throw (IO.userError s!"failed to replay {nm} from {modName}")
+    replayed := replayed + batch.size
+    IO.println s!"{modName}: {batch.size} declarations checked"
+  unless replayed == items.size do throw (IO.userError "incomplete replay")
+  -- After rebuilding a wrapper, async lookup alone does not see earlier
+  -- local additions. Inspect the actual kernel map, including their bodies.
+  let kernel := checked.toKernelEnv
+  for (nm, original) in items do
+    let some actual := kernel.find? nm
+      | throw (IO.userError s!"unreplayed declaration {nm}")
+    unless actual.type == original.type && actual.levelParams == original.levelParams &&
+        actual.value? true == original.value? true do
+      throw (IO.userError s!"replay changed declaration {nm}")
   for nm in [`NR60.witness_valid, `NR60.verified, `NR60.upper, `NR60.optimal, `NR60.no_larger] do
-    unless (checked.find? nm).any (fun c => c.isTheorem) do
+    unless (kernel.find? nm).any (fun c => c.isTheorem) do
       throw (IO.userError s!"missing theorem {nm}")
     IO.println s!"kernel replay passed for {nm}"
   IO.println s!"project declarations collected: {items.size}"

@@ -1,6 +1,6 @@
 # NR60 verification package
 
-This private package proves that **60** is the exact maximum for binary 4 × 4 fiducial markers at Hamming distance at least six, with all four rotations individually distinguishable. The rule includes distinct orientations of the same marker. The PDF contains a self-contained argument, witness and certificate.
+In the rotation-only setting, this private package proves that **60** is the exact maximum for binary 4 × 4 fiducial markers at Hamming distance at least six, with all four rotations individually distinguishable. The rule includes distinct orientations of the same marker. The PDF contains a self-contained argument, witness and certificate.
 
 ## Verify in one command
 
@@ -44,6 +44,6 @@ A numerical search considered the possible layers k from 3 through 8. For a fixe
 
 The 60 representatives were reconstructed independently from a rotation-invariant code. The original comparison message supplied no marker list for byte-level comparison. The local conflict count concerns the specific reconstructed dictionary. The upper bound applies to every dictionary under the stated rules. In the reflection-aware version with eight distinguishable views the proof yields an upper bound of 30, with no matching construction claimed here.
 
-The result concerns bit errors after successful grid sampling. It does not measure camera performance, practical false positives, motion blur, or ease of detection. This is a private computer-assisted proof. No formal Lean verification, outside peer review, priority claim, or public submission is represented.
+The result concerns bit errors after successful grid sampling. It does not measure camera performance, practical false positives, motion blur, or ease of detection. Lean 4.19.0 checks the rotation-only maximum in [NR60.optimal](../NR60.lean). The additional structural argument on page 5, the local conflict count, the decoding experiments and the reflection variant are outside that formal theorem. Under all eight views this particular dictionary has minimum distance two. See the [review guide](../GUIDE.md) for the precise verification scope. The project remains a private draft. No public release or priority claim is implied.
 
 The source note cites [the 2026 marker paper](https://doi.org/10.3390/jimaging12110538) and [the coding-theory reference](https://doi.org/10.1112/blms.12016). To rebuild the note, enter the note folder, run python3 graphics.py with ReportLab installed, then run pdflatex proof.tex twice with a standard TeX Live installation. Rebuilding the note is unnecessary for checking the theorem.

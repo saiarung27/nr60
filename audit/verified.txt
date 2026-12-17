@@ -1,0 +1,22 @@
+compiler-only declarations excluded: 719
+NR60.Spec: 31 declarations checked
+NR60.Packed: 35 declarations checked
+NR60.Witness: 92 declarations checked
+NR60.Gram: 28 declarations checked
+NR60.Counts: 97 declarations checked
+NR60.Features: 85 declarations checked
+NR60.Geometry: 36 declarations checked
+NR60.Certificate: 34 declarations checked
+NR60.Enumeration: 27 declarations checked
+NR60.Checks: 105 declarations checked
+NR60: 4 declarations checked
+kernel replay passed for NR60.witness_valid
+kernel replay passed for NR60.verified
+kernel replay passed for NR60.upper
+kernel replay passed for NR60.optimal
+kernel replay passed for NR60.no_larger
+project declarations collected: 574
+EXPECTED REJECTION BitFlip
+EXPECTED REJECTION MissingRow
+EXPECTED REJECTION Hole
+FRESH BUILD AND REPLAY PASS

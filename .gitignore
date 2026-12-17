@@ -11,3 +11,8 @@ evidence/note/*.pdf
 evidence/note/*.aux
 evidence/note/*.out
 evidence/note/*.log
+/var/cache/
+*.egg-info/
+build/
+dist/
+*.so
