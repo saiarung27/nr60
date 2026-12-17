@@ -10,10 +10,17 @@ def sign (b : Bool) : Int := if b then -1 else 1
 def amp (one : Bool) (a : Bits) : Int :=
   if unequal a = one then sign a.1 else 0
 
+/-- Zero counts should not force evaluation of the remaining choices. -/
+def times (n : Nat) (a : Int) : Int := if n = 0 then 0 else n * a
+theorem times_eq (n : Nat) (a : Int) : times n a = n * a := by
+  unfold times; split
+  · subst n; simp
+  · rfl
+
 /-- Select one index, with sign according to its first bit. -/
 def select (one : Bool) (f : Hist → Int) (h : Hist) : Int :=
-  if one then h.p * f (h.drop P) - h.q * f (h.drop Q)
-  else h.r * f (h.drop R) - h.s * f (h.drop S)
+  if one then times h.p (f (h.drop P)) - times h.q (f (h.drop Q))
+  else times h.r (f (h.drop R)) - times h.s (f (h.drop S))
 
 def coeff (one : Bool) : Col → Int
   | P => if one then 1 else 0
@@ -32,7 +39,7 @@ theorem good_select {f : Hist → Int} (hf : Good f) (one : Bool) :
     Good (select one f) := by
   intro l
   have eq (h : Hist) : select one f h = pick h (fun c t => coeff one c * f t) := by
-    cases one <;> simp [select, pick, grouped, coeff, Int.sub_eq_add_neg, Int.mul_neg]
+    cases one <;> simp [select, times_eq, pick, grouped, coeff, Int.sub_eq_add_neg, Int.mul_neg]
   simp only [eq, hist, pick_eq, color, amp_eq]
   apply pos_total l (fun i x y => amp one (bits x i) * amp one (bits y i) *
     f (hist x y (l.erase i)))
@@ -80,9 +87,25 @@ theorem good_edge {f : Hist → Int} (hf : Good f) : Good (edge f) := by
   intro j
   exact pos_mul (hf ((l.erase i).erase j)) (gap i j)
 
+/-- Only P/R, P/S, Q/R, Q/S and B/C contribute to an edge.
+Each choice has two orders. -/
+def fastEdge (f : Hist → Int) (t : Hist) : Int :=
+  2 * (times (t.p*t.r) (f ((t.drop P).drop R)) +
+       times (t.p*t.s) (f ((t.drop P).drop S)) +
+       times (t.q*t.r) (f ((t.drop Q).drop R)) +
+       times (t.q*t.s) (f ((t.drop Q).drop S)) -
+       times (t.b*t.c) (f ((t.drop B).drop C)))
+
+theorem fastEdge_eq (f : Hist → Int) : fastEdge f = edge f := by
+  funext t
+  simp [fastEdge, times_eq, edge, pick, grouped, Hist.drop, Col.left, Col.right,
+    Int.sub_eq_add_neg, Int.mul_neg, Int.natCast_mul, Int.mul_assoc, Int.mul_comm,
+    Int.mul_left_comm, Int.mul_add, Int.add_mul,  (show ∀ z : Int, 2*z=z+z by intro z; omega), (show ∀ z : Int, z*2=z+z by intro z; omega)]
+  omega
+
 def edges : Nat → Hist → Int
   | 0 => fun _ => 1
-  | h+1 => edge (edges h)
+  | h+1 => fastEdge (edges h)
 
 def slots (one : Bool) (f : Hist → Int) : Nat → Hist → Int
   | 0 => f
@@ -94,7 +117,7 @@ theorem basis_good (u v h : Nat) : Good (basis u v h) := by
   have es : Good (edges h) := by
     induction h with
     | zero => exact fun _ => pos_one
-    | succ h ih => exact good_edge ih
+    | succ h ih => rw [edges, fastEdge_eq]; exact good_edge ih
   have ss (one : Bool) (f : Hist → Int) (n : Nat) (hf : Good f) : Good (slots one f n) := by
     induction n with
     | zero => exact hf
