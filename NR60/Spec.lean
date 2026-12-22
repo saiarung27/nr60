@@ -48,8 +48,7 @@ theorem views_rotations (D : List Grid) :
   induction D with
   | nil => rfl
   | cons x D ih =>
-    simp only [views, reps, List.flatMap_cons, List.flatMap_append, List.flatMap_nil,
-      List.append_nil, List.cons_append, List.nil_append, half] at *
+    simp only [views, reps, List.flatMap_cons, List.cons_append, List.nil_append, half] at *
     rw [ih]
 
 theorem reps_length (D : List Grid) : (reps D).length = 2 * D.length := by

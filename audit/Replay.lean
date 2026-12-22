@@ -20,7 +20,7 @@ def main : IO Unit := do
     items := items.insert nm ci
   IO.println s!"compiler-only declarations excluded: {compilerOnly}"
   -- Replay modules in import order. Each module has its own namespace for
-  -- generated private match lemmas. Lean 4.19's asynchronous name index
+  -- generated private match lemmas. Lean's asynchronous name index
   -- strips the module prefix, so it cannot span module boundaries. Rebuild
   -- that wrapper only from the kernel state checked so far, never from proof.
   let mut checked := base
@@ -34,8 +34,8 @@ def main : IO Unit := do
     batches := batches.insert modName (batch.insert nm ci)
   for modName in proof.header.moduleNames do
     let some batch := batches[modName]? | continue
-    let next ← Lean.Environment.replay batch checked
-    checked := Lean.Environment.ofKernelEnv next.toKernelEnv
+    let next ← Lean.Kernel.Environment.replay batch checked.toKernelEnv
+    checked := Lean.Environment.ofKernelEnv next
     for (nm, _) in batch do
       unless checked.constants.contains nm do
         throw (IO.userError s!"failed to replay {nm} from {modName}")

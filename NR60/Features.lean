@@ -100,7 +100,7 @@ theorem fastEdge_eq (f : Hist → Int) : fastEdge f = edge f := by
   funext t
   simp [fastEdge, times_eq, edge, pick, grouped, Hist.drop, Col.left, Col.right,
     Int.sub_eq_add_neg, Int.mul_neg, Int.natCast_mul, Int.mul_assoc, Int.mul_comm,
-    Int.mul_left_comm, Int.mul_add, Int.add_mul,  (show ∀ z : Int, 2*z=z+z by intro z; omega), (show ∀ z : Int, z*2=z+z by intro z; omega)]
+    Int.mul_left_comm, Int.mul_add, (show ∀ z : Int, 2*z=z+z by intro z; omega)]
   omega
 
 def edges : Nat → Hist → Int

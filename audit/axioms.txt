@@ -4,14 +4,14 @@ NR60.verified : allTests = true
 NR60.upper (D : List Grid) (h : Valid D) : D.length ≤ 60
 NR60.optimal : (∃ D, Valid D ∧ D.length = 60) ∧ ∀ (D : List Grid), Valid D → D.length ≤ 60
 NR60.no_larger (D : List Grid) (h : 61 ≤ D.length) : ¬Valid D
-'NR60.all_cells' depends on axioms: [propext, Quot.sound]
-'NR60.views_rotations' depends on axioms: [propext, Quot.sound]
+'NR60.all_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NR60.views_rotations' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NR60.witness_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
-'NR60.witness_length' depends on axioms: [propext]
-'NR60.basis_good' depends on axioms: [propext, Quot.sound]
+'NR60.witness_length' depends on axioms: [propext, Classical.choice]
+'NR60.basis_good' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NR60.residual_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-'NR60.complete' depends on axioms: [propext, Quot.sound]
-'NR60.verified' depends on axioms: [propext, Quot.sound]
+'NR60.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NR60.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NR60.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NR60.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NR60.no_larger' depends on axioms: [propext, Classical.choice, Quot.sound]

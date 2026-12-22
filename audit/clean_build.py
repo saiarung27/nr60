@@ -49,7 +49,7 @@ def negative_controls(wd):
     for label, claim in claims.items():
         path = wd / f'{label}.lean'
         path.write_text(f'import NR60\nopen NR60\nexample : {claim} := by decide +kernel\n')
-        out = run(wd, LEAN + [path.name], reject="tactic 'decide' proved that the proposition")
+        out = run(wd, LEAN + [path.name], reject="proved that the proposition")
         if not out.strip().endswith('is false'):
             raise SystemExit('missing falsity diagnostic')
         print(f'EXPECTED REJECTION {label}')
@@ -57,7 +57,7 @@ def negative_controls(wd):
     if src.count('upper_given verified D h') != 1:
         raise SystemExit('missing upper-bound proof')
     (wd / 'Hole.lean').write_text(src.replace('upper_given verified D h', 'by sorry'))
-    run(wd, LEAN + ['Hole.lean'], reject="declaration uses 'sorry'")
+    run(wd, LEAN + ['Hole.lean'], reject="sorry")
     print('EXPECTED REJECTION Hole')
 
 
@@ -72,7 +72,7 @@ def main():
                 shutil.copyfile(path, wd / folder / path.name)
         if (wd / '.lake').exists():
             raise SystemExit('unexpected prior cache')
-        if 'version 4.19.0,' not in run(wd, ['lean', '--version']):
+        if 'version 4.38.0-rc2,' not in run(wd, ['lean', '--version']):
             raise SystemExit('wrong Lean toolchain')
         run(wd, ['lake', 'build'])
         run(wd, LEAN + ['audit/Axioms.lean'], expected=(ROOT / 'audit/axioms.txt').read_text())
