@@ -77,7 +77,7 @@ theorem pos_scale {K : Kernel A} (hK : Positive K) (n : Nat) :
     funext x y; ac_rfl
   rw [e]
   simp only [energy, total_mul]
-  exact Int.mul_nonneg (Int.ofNat_nonneg _) (hK xs w)
+  exact Int.mul_nonneg (Int.natCast_nonneg _) (hK xs w)
 
 theorem pos_total (l : List B) (f : B → Kernel A) (h : ∀ b, Positive (f b)) :
     Positive (fun x y => total l (fun b => f b x y)) := by

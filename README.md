@@ -7,7 +7,7 @@
 ## Read the proof
 
 - [Six-page mathematical note](evidence/NR60-Optimality.pdf) with the construction, upper bound and all integer coefficients.
-- [Formal statement](NR60.lean) and [precise definition](NR60/Spec.lean) in Lean 4.19.0.
+- [Formal statement](NR60.lean) and [precise definition](NR60/Spec.lean) in Lean 4.38.0-rc2.
 - [Proof guide](GUIDE.md) with the correspondence between the note, source files and tests.
 - [Audit results](audit/verified.txt), [theorem dependencies](audit/axioms.txt) and [response to the private review](audit/REVIEW.md).
 - [Research scope and provenance](CLEARANCE.md).
@@ -20,7 +20,7 @@ The image detector defaults to one corrected cell. Allowing two accepts about ha
 
 ## Reproduce
 
-From the repository root on Linux with Lean 4.19.0, Lake, Python 3.10+, a C++17 compiler, Bash and GNU coreutils, run
+From the repository root on Linux with Lean 4.38.0-rc2, Lake, Python 3.10+, a C++17 compiler, Bash and GNU coreutils, run
 
 ```bash
 bash audit/verify.sh

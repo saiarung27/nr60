@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run on Linux with Lean 4.19.0, Python 3.10+, a C++17 compiler and GNU coreutils.
+# Run on Linux with Lean 4.38.0-rc2, Python 3.10+, a C++17 compiler and GNU coreutils.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tmp="$(mktemp -d)"
