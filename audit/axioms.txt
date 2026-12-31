@@ -15,3 +15,19 @@ NR60.no_larger (D : List Grid) (h : 61 ≤ D.length) : ¬Valid D
 'NR60.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NR60.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NR60.no_larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+NR60.Moment.unchanged_iff (x : Grid) : Moment.unchanged x = true ↔ half x = x
+'NR60.Moment.unchanged_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+NR60.Moment.fixed_count (C : List Grid) (size : C.length = 256) (sep : List.Pairwise (fun x y => 6 ≤ dist x y) C)
+  (closed : ∀ (x : Grid), x ∈ C → half x ∈ C) : (List.filter Moment.unchanged C).length = 16
+'NR60.Moment.fixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+NR60.no64 (D : List Grid) (h : Valid D) (n : D.length = 64) : False
+'NR60.no64' depends on axioms: [propext, Classical.choice, Quot.sound]
+NR60.Layout.optimal {A : Type} (L : Layout A) :
+  (∃ D, L.valid D ∧ D.length = 60) ∧ ∀ (D : List (A → Bool)), L.valid D → D.length ≤ 60
+'NR60.Layout.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+NR60.two_lower : ∃ D, twoValid D ∧ D.length = 120
+'NR60.two_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+NR60.two_upper (D : List Grid) (hv : twoValid D) : D.length ≤ 121
+'NR60.two_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+NR60.mirror_upper (D : List Grid) (h : mirrorValid D) : D.length ≤ 30
+'NR60.mirror_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

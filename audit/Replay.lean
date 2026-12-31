@@ -51,7 +51,8 @@ def main : IO Unit := do
     unless actual.type == original.type && actual.levelParams == original.levelParams &&
         actual.value? true == original.value? true do
       throw (IO.userError s!"replay changed declaration {nm}")
-  for nm in [`NR60.witness_valid, `NR60.verified, `NR60.upper, `NR60.optimal, `NR60.no_larger] do
+  for nm in [`NR60.witness_valid, `NR60.verified, `NR60.upper, `NR60.optimal, `NR60.no_larger,
+      `NR60.Moment.unchanged_iff, `NR60.Moment.fixed_count, `NR60.no64, `NR60.Layout.optimal, `NR60.two_lower, `NR60.two_upper, `NR60.mirror_upper] do
     unless (kernel.find? nm).any (fun c => c.isTheorem) do
       throw (IO.userError s!"missing theorem {nm}")
     IO.println s!"kernel replay passed for {nm}"
