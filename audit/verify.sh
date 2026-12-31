@@ -11,6 +11,7 @@ python3 -B audit/check_sources.py
 python3 -B evidence/verify.py
 python3 -B audit/extensions.py
 python3 -B audit/direct.py
+python3 -B audit/cosets.py
 python3 -B audit/mirror22.py
 "${CXX:-c++}" -O3 -std=c++17 -Wall -Wextra -Werror audit/mirror_full.cpp -o "$tmp/mirror"
 "$tmp/mirror"

@@ -104,3 +104,34 @@ table has off-diagonals at most zero after adding the constant C and
 diagonals strictly below 121C. The contradiction and transport to arbitrary
 layouts are in `NR60/TwoExact.lean`. Lean also checks the 22-marker construction.
 The proof that 23 is impossible uses the two executable graph searches.
+
+## Restricted uniqueness check
+
+For a set X of 240 views, its translation group consists of all bit masks h
+with X XOR h = X. The following computational classification assumes this
+group has at least four elements. It does not impose this condition on the
+main theorem. Run `python3 -B audit/cosets.py` with a C++17 compiler.
+
+The group is binary linear, is stable under the quarter turn R, and every
+nonzero mask has weight at least six by separation. It contains an invariant
+subspace of dimension two. Indeed, R acts on the odd number of nonzero
+vectors with orbit sizes 1, 2 or 4, so it fixes one. Quotient by the line it
+spans and repeat. The program enumerates all such flags by adjoining x when
+R(x) XOR x lies in the previous space and every new mask has weight at least
+six. The 89 possible subspaces reduce to eight representatives by permuting
+the four four-cycles and shifting their origins independently.
+
+For each subspace H the program partitions the words into rotation orbits of
+H-cosets. A part with a word fixed by a half turn or a distance below six is
+discarded. Distances between two cosets are tested by minimizing over their
+relative XOR mask in H. A single coset from the first part suffices since
+simultaneous rotations preserve distances. Give each part weight equal to its
+number of cosets. The target weight is 60 because 240 views comprise 60
+cosets of four. Search as in the mirror problem, bounding each color class
+by its largest remaining weight. Every solution of weight 60 is enumerated.
+
+The eight searches produce 576 sets, 512 distinct before restoring coordinate
+symmetries. Each equals the article's witness under a permutation commuting
+with R and XOR by a rotation-invariant mask. Thus any inequivalent optimum
+must have only one or two translations, counting the identity. This computation
+is separate from the Lean proof. It does not settle unrestricted uniqueness.
