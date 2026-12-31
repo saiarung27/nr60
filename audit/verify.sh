@@ -9,6 +9,7 @@ sha256sum --strict --check SHA256SUMS
 (cd evidence && sha256sum --strict --check SHA256SUMS)
 python3 -B audit/check_sources.py
 python3 -B evidence/verify.py
+python3 -B audit/extensions.py
 python3 -B evidence/audit.py | tee "$tmp/independent.txt"
 diff -u evidence/audit.expected.txt "$tmp/independent.txt"
 python3 -B audit/clean_build.py | tee "$tmp/lean.log"
