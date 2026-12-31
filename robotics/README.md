@@ -47,6 +47,8 @@ The image detector defaults to one correction. Its radius can be 0, 1 or 2. A ra
 
 ## AprilTag 3 in C
 
+The integration test first links libapriltag alone and retries with libapriltag-utils for split installations. It compares the A4 page size and full rendered print at 254 dpi. PDF metadata and compression may vary.
+
 Include the directory containing `apriltag.h` on the compiler search path, and link against libapriltag. Allocate a separate family for each detector.
 
 ```c
