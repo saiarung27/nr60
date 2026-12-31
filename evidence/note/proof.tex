@@ -5,22 +5,22 @@
 \usepackage{mathpazo}
 \usepackage[scaled=0.91]{helvet}
 \usepackage{courier}
-\usepackage{hyperref}
+\usepackage[hypertexnames=false]{hyperref}
 \definecolor{ink}{HTML}{112B3C}
 \definecolor{teal}{HTML}{00695F}
 \definecolor{grey}{HTML}{4A6573}
 \definecolor{rulegrey}{HTML}{CBD9DD}
 \definecolor{mint}{HTML}{E5F4EE}
-\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={NR60 | Exactly 60 square markers at distance six},pdfauthor={Private verification note},pdfsubject={A constructive lower bound and an exact integer upper certificate}}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={NR60 | Exactly 60 square markers at distance six},pdfauthor={Sai Arun Gunuganti},pdfsubject={A constructive lower bound and an exact integer upper certificate}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.0pt}
 \linespread{1.065}
 \setlength{\emergencystretch}{1.5em}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\bfseries\small\color{teal}NR60\quad\textcolor{grey}{/}\quad\textcolor{ink}{SQUARE FIDUCIAL MARKERS}}
-\fancyhead[R]{\sffamily\footnotesize\color{grey}MATHEMATICAL VERIFICATION}
-\fancyfoot[L]{\sffamily\footnotesize\color{grey}Private research note\quad / \quad 17 December 2026}
-\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage\;\textcolor{grey}{/ 6}}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}DISCRETE MATHEMATICS}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Private manuscript\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage\;\textcolor{grey}{/ 7}}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{rulegrey}\leaders\hrule height .6pt\hfill}}
 \renewcommand{\footrule}{\hbox to\headwidth{\color{rulegrey}\leaders\hrule height .6pt\hfill}\vspace{6pt}}
 \newcommand{\lead}[2]{\pdfbookmark[1]{#2}{p\thepage}\noindent{\sffamily\bfseries\color{teal}\fontsize{9.5}{11}\selectfont #1\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{23.4}{26}\selectfont #2\par}\vspace{2pt}}
@@ -41,25 +41,27 @@
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{3pt}
 \lead{01\quad THE RESULT}{Exactly 60 square markers at distance six}
-\highlight{\textbf{Theorem.} In the rotation-only setting, a dictionary of binary $4\times4$ markers can contain at most \textbf{60 markers} if every pair of distinct observations must differ in at least six cells, including different rotations of the same marker. This bound is attained.}
+\note{Sai Arun Gunuganti\quad / \quad Independent researcher}
+\textbf{Abstract.} We determine the maximum size of a rotation-only dictionary of binary $4\times4$ fiducial markers at Hamming distance six. A Nordstrom--Robinson code gives the construction. An integer sum-of-squares certificate bounds the number of half-turn pairs in any admissible dictionary.
+\highlight{\textbf{Theorem.} If every two distinct observations differ in at least six cells, including different turns of one marker, then the maximum number of markers is \textbf{60}.}
 
-A marker is a grid of 16 bits. Its four orientations must all be distinguishable. In particular, a symmetric grid with two identical orientations fails the criterion. The bits may have either parity. Reflections are excluded.
+An observation is a marker ID together with a quarter-turn orientation. Two identical grids at different orientations therefore violate the condition. We exclude reflections.
 
 \sub{Why 61 is impossible}
-Let $R$ turn the grid clockwise by $90^\circ$ and let $T=R^2$. A dictionary with $p$ markers has $4p$ different oriented words. Group them in pairs under $T$. Each marker contributes exactly two pairs, as shown for the first marker in the construction.
+Let $R$ turn the grid clockwise by $90^\circ$ and let $T=R^2$. A dictionary with $p$ markers has $4p$ different oriented words. Each marker contributes exactly two pairs under $T$.
 
 \smallskip
 \includegraphics[width=\linewidth]{example.pdf}
 \note{Four views of marker 01D3. A filled cell denotes a one. The outer detection border is omitted.}
 
-For any $N$ such pairs satisfying the distance rule, the certificate on pages 3--4 and 6 gives
+For $N$ such pairs, the certificate on pages 3--4 and 6 gives
 \[
        10{,}000\,N^2\ \le\ 1{,}219{,}325\,N .
 \]
-Hence $N\le121$ as an integer. Since $N=2p$, we obtain $p\le60$. The construction on page 2 attains this bound. The upper bound allows arbitrary binary words of either parity and uses only the half-turn symmetry.
+Hence $N\le121$. A dictionary of 61 markers would require 122 pairs. The bound permits mixed parity and uses only half-turn symmetry. Page 2 gives 60 markers.
 
 \sub{What this settles}
-Quesada Conejero et al.\ [1] reached 31 markers in their exact search and 34 with their heuristic, leaving the maximum undetermined. The construction adds 26 markers to that reported result. A separate calculation on page 5 explains why a dictionary cannot use all 256 words of an optimal unrestricted code.
+Quesada Conejero et al.\ [1] obtained 31 markers by exact search and 34 by a heuristic. They left the maximum undetermined. The construction adds 26 markers to their larger example. Page 5 explains why the unrestricted bound of 256 words cannot be attained here.
 
 If the four reflected views must also be distinguished, each marker requires four half-turn pairs. The same bound gives $p\le30$. The witness on page 2 has distance two under that rule.
 \newpage
@@ -75,7 +77,7 @@ Form $B$ from all subset XORs of the five hexadecimal masks in the first row bel
  Q\quad &\nn{0000\quad 55C0\quad 66A0\quad 29E0\quad 1F20\quad 7A40\quad 4370\quad 3C90}
 \end{aligned}
 \]
-Set $C=\{b\mathbin{\oplus} q:b\in B,\ q\in Q\}$. Direct enumeration gives $|B|=32$, $|C|=256$ and $R(C)=C$. Exactly 16 words satisfy $Tx=x$. Removing them leaves 240 words, each in a four-element orbit. Choose the least integer in each orbit. Uniqueness [2] identifies the code. The distance checks suffice for the lower bound.
+Set $C=\{b\mathbin{\oplus} q:b\in B,\ q\in Q\}$. Direct enumeration gives $|B|=32$, $|C|=256$ and $R(C)=C$. Exactly 16 words satisfy $Tx=x$. Removing them leaves 240 words, each in a four-element orbit. Choose the least integer in each orbit. The classification in [2] identifies this as the extended code associated with [3]. The distance checks suffice for the lower bound.
 
 \sub{All 60 representatives}
 \includegraphics[width=\linewidth]{hex.pdf}
@@ -145,7 +147,7 @@ An edge in $M$ contributes $+1$ if it joins types $11$ and $00$, and $-1$ if it 
  H_h(A,B,C,D)=\sum_{r=0}^{h}(-1)^r r!(h-r)!
  \binom{A}{h-r}\binom{D}{h-r}\binom{B}{r}\binom{C}{r}.
 \]
-Here $r$ counts the negative edges. The factorials count the two bijections between the selected endpoints. After choosing $U,V$, only the class sizes matter. It follows that
+Here $r$ counts the negative edges. The factorials count the possible bijections for each edge type. After choosing $U,V$, only the class sizes matter. It follows that
 \begin{equation}
  F(x,y)=\sum_{q:\,u\le a,\ v\le d}
  \lambda_q\,w_{a+b}w_{a+c}\, K_u(a,i)K_v(d,j)\,
@@ -171,7 +173,7 @@ The largest value over all \textbf{429 admissible off-diagonal tuples} is $-6$. 
  10{,}000N^2\le \sum_{x,y\in X}F(x,y)
  \le 1{,}219{,}325N-6N(N-1) \le 1{,}219{,}325N.
 \]
-For $N>0$, division yields $N\le121.9325$. Thus $2p=N\le121$ and $p\le60$, which proves the theorem together with page 2. \squ
+The empty case is immediate. For $N>0$, division yields $N\le121.9325$. Thus $2p=N\le121$ and $p\le60$, which proves the theorem together with page 2. \squ
 
 \sub{Second implementation}
 The C++ check permutes positions and complements both cells of selected positions in both words. This preserves every distance and just relabels the feature products, with any sign changes cancelling. The first word can thus be fixed at $t=0$ with the first $k$ entries of $s$ equal to one. For all six choices of $k$, the program considers every second word and sums over actual subsets and edges. Across 263,700 compatible comparisons, all 429 scores and their multiplicities agree with the count by type.
@@ -211,9 +213,8 @@ Assume $|C|=256$ and $T(C)=C$. Choose $x$ uniformly in $C$ and let $k$ count the
 
 Since $2k=\HH(x,Tx)$, we have $k\in\{0,3,4,5,8\}$. Its parity equals the parity of the word. Odd parity would force $k=3$ or $5$ throughout, giving second central moment one. Thus $k\in\{0,4,8\}$. The mean makes the probabilities at zero and eight equal. Their sum is $2/16=1/8$, so exactly $256/16=16$ words satisfy $Tx=x$. \squ
 
-\sub{References}
-{\small [1] V. Quesada Conejero, R. Mu\~noz-Salinas, F. J. Romero-Ramirez and S. Garrido-Jurado. \emph{Maximizing Inter-Marker Distance in Square Fiducial Marker Dictionary Generation}. Journal of Imaging 12(11), 538 (2026), \S\S 3, 6.1--6.2. \href{https://doi.org/10.3390/jimaging12110538}{doi.org/10.3390/jimaging12110538}\par
-[2] N. I. Gillespie and C. E. Praeger. \emph{New characterisations of the Nordstrom--Robinson codes}. Bulletin of the London Mathematical Society (2017), \S 2.1. \href{https://doi.org/10.1112/blms.12016}{doi.org/10.1112/blms.12016}\par}
+\sub{Consequence for the construction}
+In a rotation-invariant code of size 256, all words outside this fixed set lie in orbits of size four. Removing the fixed words therefore leaves $(256-16)/4=60$ usable orbits. This explains the size of the construction on page 2. A larger dictionary could in principle evade this argument by lying outside any such code. The half-turn certificate covers that possibility.
 \newpage
 
 \lead{06\quad REPRODUCTION}{The integer certificate}
@@ -223,6 +224,27 @@ Rows 1--24 appear on the left and 25--47 on the right. Each gives $(u,v,h)$, $(w
 \sub{Reproduce the result}
 Run \nn{python3 verify.py} in the package. A numerical search found the coefficients. Both this script and \nn{crosscheck.cpp} verify them using only integers.
 
-\note{\textbf{Formal check.} Lean 4.19.0 proves \nn{NR60.optimal} for rotations only. Ordered choices count each term $u!v!2^h h!$ times. Rescaling gives $576F$ with diagonal cap $122\cdot5{,}760{,}000-1$. The argument on page 5 is separate.}
-\note{\textbf{Disclosure.} Substantial AI assistance was used to reconstruct the dictionary, find the certificate, formalize the proof in Lean, develop the software and draft this note.}
+\note{\textbf{Formal check.} Lean 4.38.0-rc2 proves \nn{NR60.optimal} for rotations only. Ordered choices count each term $u!v!2^h h!$ times. Rescaling each row by $576/(u!v!2^h h!)$ gives the score $576F$. The proof uses an off-diagonal cap of zero and a diagonal cap of $122\cdot5{,}760{,}000-1$. These weaker inequalities already rule out 122 pairs.}
+\newpage
+
+\lead{07\quad CONTEXT AND LIMITS}{What the certificate establishes}
+\sub{From a dictionary to an invariant code}
+Rotating both grids together preserves their Hamming distance. Thus all comparisons reduce to relative turns as in [1]. Observations are indexed by ID and orientation, so coincident grids at different positions count as a violation.
+
+The authors’ archived dictionaries of sizes 31 and 34 have minimum distance six over 7,626 and 9,180 unordered pairs of views, respectively. We reconstructed our dictionary from the masks on page 2. In the sources checked through 30 December 2026, we found no earlier published solution to this rotation-only problem. We make no priority claim.
+
+\sub{Why use a half-turn?}
+A half-turn swaps eight disjoint pairs of cells. Relabelling gives the same pairing for every coordinate permutation of this cycle type. Thus pages 3--4 bound \emph{any} binary length-16 code of minimum distance at least six that is closed under such a permutation and has no fixed words. It contains at most $2\cdot121=242$ words. For a marker dictionary the size must also be a multiple of four, reducing the bound to 240. Whether the intermediate bound of 242 is attainable is outside our claim.
+
+Positive semidefinite bounds for unrestricted codes include the method of Gijswijt, Mittelmann and Schrijver [4]. Here the half-turn determines which words must occur together. The features on page 3 exploit that restriction directly. All weights can be checked without running the optimization that suggested them.
+
+\sub{Verification and scope}
+From the repository root, \nn{bash audit/verify.sh} rebuilds the formal proof, checks its theorem dependencies and replays its logical declarations in a fresh environment of the same kernel. The fixed-word argument, local conflicts, reflection bound and synthetic images lie outside the formal theorem. Two-error correction assumes a correctly sampled grid and polarity.
+
+\sub{References}
+{\setlength{\parskip}{3pt}\small [1] V. Quesada Conejero, R. Mu\~noz-Salinas, F. J. Romero-Ramirez and S. Garrido-Jurado. \emph{Maximizing Inter-Marker Distance in Square Fiducial Marker Dictionary Generation}. Journal of Imaging 12(11), 538 (2026), \S\S 3, 6.1--6.2. \href{https://doi.org/10.3390/jimaging12110538}{doi.org/10.3390/jimaging12110538}\par
+[2] N. I. Gillespie and C. E. Praeger. \emph{New characterisations of the Nordstrom--Robinson codes}. Bulletin of the London Mathematical Society (2017), \S 2.1. \href{https://doi.org/10.1112/blms.12016}{doi.org/10.1112/blms.12016}\par
+[3] A. W. Nordstrom and J. P. Robinson. \emph{An optimum nonlinear code}. Information and Control 11 (1967), 613--616. \href{https://doi.org/10.1016/S0019-9958(67)90835-2}{doi.org/10.1016/S0019-9958(67)90835-2}\par
+[4] D. Gijswijt, H. D. Mittelmann and A. Schrijver. \emph{Semidefinite code bounds based on quadruple distances}. IEEE Transactions on Information Theory 58 (2012), 2697--2705. \href{https://doi.org/10.1109/TIT.2012.2184845}{doi.org/10.1109/TIT.2012.2184845}\par}
+\note{\textbf{Disclosure.} This work was AI-assisted. The author is responsible for the final version.}
 \end{document}

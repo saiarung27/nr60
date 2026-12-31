@@ -8,7 +8,11 @@ There are 60 IDs, numbered 0 through 59 in [witness order](../evidence/markers.t
 - [OpenCV YAML](assets/nr60.yml) uses white bits as OpenCV expects. Use the custom dictionary via `readDictionary(storage.root())`, or let the Python package construct it.
 - [AprilTag 3 family](assets/nr60.h) includes the 60 codes in the bit order of the 16-bit family. It is a custom family. Existing tag16h5 detectors need to register NR60 explicitly.
 
-Do not mirror the image. The eight-view minimum is only two. Detection in real scenes still requires calibration and testing.
+**Keep the black border and white margin in their original polarity.** An inverted image can produce a different valid ID even with error correction disabled. All 240 complemented payloads are valid views. Of those, 224 belong to a different ID. A payload decoder alone cannot distinguish inversion from a genuine message.
+
+The polarity test renders each ID at all four orientations as a 72-pixel square with a 24-pixel white margin on each side. OpenCV 4.11.0 at radius zero returned all 240 correct IDs on the normal images. After inverting every pixel it returned 224 wrong IDs and 16 unchanged IDs. This is a controlled failure case. The rates do not estimate how often inversion occurs in a camera stream.
+
+Avoid mirrors too. The eight-view minimum is only two. Check the camera path, print polarity and geometry on the intended hardware before relying on IDs.
 
 ## Python 3.10+
 

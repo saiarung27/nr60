@@ -17,6 +17,38 @@ def require(condition, message):
         raise AssertionError(message)
 
 
+def check_polarity(family):
+    """Measure a failure mode. Correct orientation of a negative print is not promised."""
+    complementary = {}
+    for idx in range(60):
+        for turn in range(4):
+            other = nr60.decode(nr60.encode(idx, turn) ^ 0xffff, 0)
+            require(other is not None, 'complement outside the exact dictionary')
+            complementary[idx, turn] = other[0]
+    changed = sum(other != idx for (idx, _), other in complementary.items())
+    require(changed == 224, 'unexpected count of complementary views with a different ID')
+
+    detector = nr60.opencv_detector(0)
+    counts = dict(wrong=0, same=0, missed=0, multiple=0)
+    for idx in range(60):
+        tile = np.pad(family.generateImageMarker(idx, 72), 24, constant_values=255)
+        for turn in range(4):
+            clean = np.ascontiguousarray(np.rot90(tile, -turn))
+            ids = detector.detectMarkers(clean)[1]
+            require(ids is not None and ids.ravel().tolist() == [idx], 'polarity control failed')
+            ids = detector.detectMarkers(255 - clean)[1]
+            if ids is None:
+                counts['missed'] += 1
+            elif ids.size != 1:
+                counts['multiple'] += 1
+            else:
+                counts['same' if ids.item() == idx else 'wrong'] += 1
+    print(f'Negative prints in OpenCV {cv2.__version__} at radius zero — {counts}')
+    # A detector improvement may reject negatives. Never require unsafe behavior to pass.
+    if counts != dict(wrong=224, same=16, missed=0, multiple=0):
+        print('Polarity behavior differs from the documented OpenCV 4.11 experiment.')
+
+
 def main():
     words = tuple(int(x,16) for x in (ROOT.parent/'evidence/markers.txt').read_text().split())
     require(words == nr60.WORDS and len(words) == 60, 'installed table differs')
@@ -26,6 +58,7 @@ def main():
     src.release()
     require((family.markerSize, family.maxCorrectionBits) == (4,2) and
             np.array_equal(family.bytesList, nr60.opencv_dictionary().bytesList), 'bad OpenCV export')
+    check_polarity(family)
     expected = {}
     for idx, w in enumerate(words):
         vector = ET.fromstring(nr60.svg(idx))

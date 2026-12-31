@@ -1,14 +1,12 @@
 # NR60
 
-*This work was AI-assisted. The author is responsible for the final version.*
-
 **The exact maximum is 60** for binary 4 × 4 markers at minimum Hamming distance six under quarter turns. All four orientations must be distinguishable, including different views of one marker. Every two of the 240 oriented grids differ in at least six cells. The upper bound allows arbitrary binary grids and mixed parity.
 
 **Rotations only.** Including mirrors drops this dictionary’s minimum distance to two. The theorem concerns sampled cells. Camera detection, pose accuracy and pattern rejection require separate evaluation.
 
 ## Read the proof
 
-- [Six-page mathematical note](evidence/NR60-Optimality.pdf) with the construction, upper bound and all integer coefficients.
+- [Seven-page manuscript](evidence/NR60-Optimality.pdf) with the construction, upper bound and all integer coefficients.
 - [Formal statement](NR60.lean) and [precise definition](NR60/Spec.lean) in Lean 4.38.0-rc2.
 - [Proof guide](GUIDE.md) with the correspondence between the note, source files and tests.
 - [Audit results](audit/verified.txt), [theorem dependencies](audit/axioms.txt) and [response to the private review](audit/REVIEW.md).
@@ -17,6 +15,8 @@
 ## Try the dictionary
 
 The [robotics package](robotics/README.md) includes a Python encoder and decoder, [OpenCV YAML](robotics/assets/nr60.yml), [AprilTag 3 C header](robotics/assets/nr60.h), [A4 PDF](robotics/assets/NR60-A4.pdf), [A4 SVG](robotics/assets/NR60-A4.svg) and a [synthetic comparison](robotics/benchmark.csv) with ArUco 4×4 50 and AprilTag 16h5. These optional files are tested separately with `bash robotics/test.sh`.
+
+**Use positive prints with a black border.** In a controlled OpenCV 4.11 test with correction disabled, 224 of 240 inverted views decoded to a wrong ID. [The polarity test](robotics/README.md#print-or-load) explains why.
 
 The image detector defaults to one corrected cell. Allowing two accepts about half of all uniformly random 16-bit payloads once a border has been found. See the [test conditions](robotics/README.md#controlled-image-comparison) before choosing a threshold.
 
@@ -32,4 +32,6 @@ The audit uses a temporary directory without a project build cache. It verifies 
 
 For a quick check with just Python, run `python3 -B evidence/verify.py`. For interactive work, use `lake build`, then `lake env lean --run audit/Replay.lean`. See [the evidence guide](evidence/README.md) for the independent checks.
 
-This is a private research draft. A prior review found a replay failure at commit `66155d6`. The correction is documented and tested locally. Independent review of the corrected revision is pending.
+With Poppler installed, run `python3 -B audit/check_paper.py` to compare the 60 printed markers and all 47 certificate rows to the verified data. [The comparison instructions](CLEARANCE.md#published-examples) describe a separate check of both published baseline dictionaries.
+
+This is a private research draft. An earlier review found a replay failure at `66155d6`. The corrected replay was rechecked on an earlier revision. Independent review of this manuscript and toolchain revision remains pending.
