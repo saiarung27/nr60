@@ -21,3 +21,29 @@ by the sum of squares argument. The verifier enumerates all 568 admissible order
 off-diagonal types, with maximum −9884, and all four diagonals, with maximum
 1120001110390. Thus for N positive, 10^10 N ≤ 1120001110390 < 113 × 10^10.
 Hence N ≤ 112 and p ≤ 28. Attainment of 28 is a separate question.
+
+## Two positions have exact maximum 120
+
+Suppose there are 121 pairs (take a subset if necessary). Let m count the pairs
+with k = 8. In each such pair both words have unequal bits in every opposite
+position. Keeping the first bit in each position gives 2m length-eight words
+whose distances are half their original distances, hence at least three.
+Their disjoint radius-one balls occupy 18m ≤ 256 points. Thus 0 ≤ m ≤ 14.
+
+For each m the nine entries of a header in `two.txt` are m, β, γ₃ through γ₈
+and η. Each following ten-entry row has the format of `evidence/weights.txt`.
+Use the companion note's sum of positive multiples of feature products, plus
+the constant C = 10^13. For a pair representative x put A(x) = 1 if k(x) = 8
+and 0 otherwise, and z(x) = 121 A(x) − m. Add to entry (x,y) the correction
+
+    γ[k(x)] z(y) + γ[k(y)] z(x) + β [x=y] z(x)
+      + η (A(x) A(y) − m [x=y] A(x)).
+
+Its sum over all ordered pairs is zero. Indeed Σz = 121m − 121m = 0 and
+the last term sums to η(m² − m²). Thus the corrected sum is at least C × 121²,
+even though individual correction terms can be negative. For each of the 15
+cases the program checks all 429 off-diagonal types and all six diagonals.
+The largest off-diagonal is −9991718 and the largest diagonal is
+1209786548100651 < 121 C. Summing gives a strict contradiction.
+The 120-pair construction is `NR60.two_lower`. The Lean upper bound remains
+121. The improvement here uses the separate integer checks.

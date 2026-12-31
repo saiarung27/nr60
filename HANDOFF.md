@@ -8,5 +8,5 @@ Moments.lean compiles through parity and both moment identities for Proposition 
 All twelve named results replayed. Only the standard three axioms appear.
 Check manuscript coverage, refresh checksums and run bash audit/verify.sh.
 # Broken or unsure
-Checksums need updating. Exact mirror certificate gives 28. Check 121 and uniqueness.
+Checksums need updating. Exact mirror certificate gives 28. Integer certificates exclude 121 pairs. Check uniqueness.
 Leave main and paper untouched. External review and physical captures are outstanding.
