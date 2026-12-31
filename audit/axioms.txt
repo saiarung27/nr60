@@ -31,3 +31,6 @@ NR60.two_upper (D : List Grid) (hv : twoValid D) : D.length ≤ 121
 'NR60.two_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 NR60.mirror_upper (D : List Grid) (h : mirrorValid D) : D.length ≤ 30
 'NR60.mirror_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+NR60.HalfLayout.bounds {A : Type} (L : HalfLayout A) :
+  (∃ D, L.valid D ∧ D.length = 120) ∧ ∀ (D : List (A → Bool)), L.valid D → D.length ≤ 121
+'NR60.HalfLayout.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

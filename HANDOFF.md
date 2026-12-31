@@ -5,8 +5,8 @@ Proposition 2 fixed_count now compiles in NR60/Moments.lean with the checked ker
 Base 7572c72 passed all existing checks. Layouts.lean compiles for 4(a,b,c).
 Moments.lean compiles through parity and both moment identities for Proposition 2.
 # Next
-All twelve named results replayed. Only the standard three axioms appear.
-Check manuscript coverage, refresh checksums and run bash audit/verify.sh.
+All thirteen named results replayed. Only the standard three axioms appear.
+Integrate reviewed copy of paper from 8823996, refresh checksums and run bash audit/verify.sh.
 # Broken or unsure
 Checksums need updating. Exact mirror certificate gives 28. Integer certificates exclude 121 pairs. Check uniqueness.
 Leave main and paper untouched. External review and physical captures are outstanding.

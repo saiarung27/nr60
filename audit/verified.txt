@@ -10,7 +10,7 @@ NR60.Moments: 101 declarations checked
 NR60.Checks: 105 declarations checked
 NR60.Packed: 45 declarations checked
 NR60.Witness: 96 declarations checked
-NR60.Layouts: 44 declarations checked
+NR60.Layouts: 74 declarations checked
 NR60: 7 declarations checked
 kernel replay passed for NR60.witness_valid
 kernel replay passed for NR60.verified
@@ -24,7 +24,8 @@ kernel replay passed for NR60.Layout.optimal
 kernel replay passed for NR60.two_lower
 kernel replay passed for NR60.two_upper
 kernel replay passed for NR60.mirror_upper
-project declarations collected: 790
+kernel replay passed for NR60.HalfLayout.bounds
+project declarations collected: 820
 EXPECTED REJECTION BitFlip
 EXPECTED REJECTION MissingRow
 EXPECTED REJECTION Hole

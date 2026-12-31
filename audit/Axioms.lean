@@ -43,3 +43,6 @@ example :
 
 #check NR60.mirror_upper
 #print axioms NR60.mirror_upper
+
+#check NR60.HalfLayout.bounds
+#print axioms NR60.HalfLayout.bounds

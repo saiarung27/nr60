@@ -1,6 +1,6 @@
 # Historical response to the private audit
 
-This account records the Lean 4.19 audit and repair. Its counts and comparison instructions refer to that revision. The current [toolchain](../lean-toolchain) uses Lean 4.38.0-rc2. Its [expected replay transcript](verified.txt) lists 642 checked declarations and eight excluded compiler declarations. The earlier verdict does not cover the current draft.
+This account records the Lean 4.19 audit and repair. Its counts and comparison instructions refer to that revision. The current [toolchain](../lean-toolchain) uses Lean 4.38.0-rc2. Its [expected replay transcript](verified.txt) lists 820 checked declarations and eight excluded compiler declarations. The earlier verdict does not cover the current draft.
 
 The original report examined commit `66155d6194cce1ee5cfdfc6d0914ac91951f575d`. It accepted the mathematics, the problem definition, the witness, the clean build and the two independent scoring checks. It blocked sign-off because the separate kernel replay failed. That finding was reproducible. The report is private, and its verdict applies to the exact revision it inspected.
 

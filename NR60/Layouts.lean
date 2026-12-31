@@ -115,4 +115,48 @@ theorem two_upper (D : List Grid) (hv : twoValid D) : D.length ≤ 121 := by
 theorem two_lower : ∃ D, twoValid D ∧ D.length = 120 :=
   ⟨reps witness, witness_valid, by rw [reps_length, witness_length]⟩
 
+/-- An enumeration by opposite cells for any eight transpositions. -/
+structure HalfLayout (A : Type) where
+  label : Cell → A
+  index : A → Cell
+  turn : A → A
+  left : ∀ i, index (label i) = i
+  right : ∀ a, label (index a) = a
+  cycles : ∀ i, turn (label i) = label (opposite i)
+
+namespace HalfLayout
+variable {A : Type} (L : HalfLayout A)
+def readGrid (x : A → Bool) : Grid := fun i => x (L.label i)
+def spin (x : A → Bool) := fun a => x (L.turn a)
+def distance (x y : A → Bool) :=
+  ((cells.map L.label).map fun a => delta (x a) (y a)).sum
+def valid (D : List (A → Bool)) :=
+  (D.flatMap fun x => [x, L.spin x]).Pairwise (fun x y => 6 ≤ L.distance x y)
+
+theorem equivalent (D : List (A → Bool)) : L.valid D ↔ twoValid (D.map L.readGrid) := by
+  have e : (D.map L.readGrid).flatMap (fun x => [x, half x]) =
+      (D.flatMap fun x => [x, L.spin x]).map L.readGrid := by
+    have spin_read (x : A → Bool) : L.readGrid (L.spin x) = half (L.readGrid x) := by
+      funext i
+      simp only [half_at, readGrid, spin, L.cycles]
+    simp only [List.map_flatMap, List.flatMap_map, List.map_cons, List.map_nil, spin_read]
+  unfold valid twoValid
+  rw [e, List.pairwise_map]
+  simp only [distance, List.map_map, Function.comp_def, readGrid, dist]
+
+theorem bounds :
+    (∃ D, L.valid D ∧ D.length = 120) ∧ (∀ D, L.valid D → D.length ≤ 121) := by
+  constructor
+  · obtain ⟨D, hd, hn⟩ := two_lower
+    refine ⟨D.map (fun x a => x (L.index a)), ?_, by simp [hn]⟩
+    rw [equivalent, List.map_map]
+    have he : L.readGrid ∘ (fun (x : Grid) a => x (L.index a)) = id := by
+      funext x i
+      simp [readGrid, L.left]
+    rw [he, List.map_id]
+    exact hd
+  · intro D h
+    have hu := two_upper _ ((L.equivalent D).mp h)
+    simpa only [List.length_map] using hu
+end HalfLayout
 end NR60
