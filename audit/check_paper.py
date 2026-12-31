@@ -42,7 +42,14 @@ def main():
     for key, body in [('source', source), ('paper', text)]:
         versions = set(re.findall(r'Lean\s+([\d.]+(?:-rc\d+)?)\b', body))
         require(versions == {pin}, key + ' toolchain mismatch')
-        require(body.count('Disclosure.') == 1, key + ' disclosure count')
+        require(body.count('AI-assisted') == 0, key + ' disclosure count')
+    article = ROOT / 'paper/nr60.pdf'
+    props = subprocess.check_output(['pdfinfo', article]).decode()
+    require('Sai Arun Gunuganti' in props and 'At most 60 square 4x4 markers' in props,
+            'article properties')
+    article_text = subprocess.check_output(['pdftotext', article, '-']).decode()
+    for body in [article.with_suffix('.tex').read_text(), article_text]:
+        require(body.count('AI-assisted') == 1, 'article disclosure count')
     print(f'Checked 60 printed markers, 47 rows, 7 pages and Lean {pin}.')
     print('NR60 MANUSCRIPT PASS')
 

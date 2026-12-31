@@ -1,0 +1,216 @@
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,graphicx}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\code}[1]{\texttt{#1}}
+\makeatletter\newcommand{\rowsfrom}[1]{\@@input #1 }\makeatother
+\title{At most 60 square $4\times4$ markers\\ can have Hamming distance six}
+\author{Sai Arun Gunuganti\\ \small ORCID \href{https://orcid.org/0009-0006-5914-8394}{0009-0006-5914-8394}}
+\date{31 December 2026. Not peer reviewed.}
+\hypersetup{pdfauthor={Sai Arun Gunuganti},pdftitle={At most 60 square 4x4 markers can have Hamming distance six}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A square fiducial marker is a small grid of black and white cells that a camera reads in one of four rotations. A dictionary of markers can correct two wrong cells if any two of its markers, in any rotations, differ in at least six cells, and if each marker differs in at least six cells from its own rotations. We show that a dictionary of $4\times4$ markers with this property has at most $60$ markers, and that $60$ is reached. Recent work found $34$ such markers by search and left the maximum open. The $60$ markers come from the Nordstrom--Robinson code. Our main contribution is the upper bound. Coding theory gives $64$ at once, and a short argument gives $63$. For $60$ we give a certificate made of $47$ rows of small integers, which can be checked by a short program. The whole theorem is also checked in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+
+Square markers such as ArUco \cite{ArUco} and AprilTag \cite{Olson} are printed on objects so that a camera can find and identify them. The inside of a marker is a grid of black and white cells. The camera does not know which side of the marker is up, so each marker can be read in four ways. A \emph{dictionary} is a set of markers used together. If some cells are read wrongly, the marker can still be identified, provided that the markers of the dictionary are far enough apart.
+
+We write a $4\times4$ grid as a word $x\in\{0,1\}^{16}$. Let $\rho$ be the clockwise quarter turn of the grid, and let $\dist$ be the Hamming distance, the number of cells in which two grids differ. A dictionary $D$ has \emph{distance at least $u$} if
+\begin{equation}\label{eq:valid}
+\dist(\rho^ax,\rho^by)\ge u\qquad\text{for all }x,y\in D\text{ and }a,b\in\{0,1,2,3\}\text{ with }(x,a)\ne(y,b).
+\end{equation}
+The case $x=y$ is included: a marker must differ from its own rotations, because otherwise its orientation is not known. This is the usual inter-marker distance \cite{ArUco,QC} when mirror images are left out. With $u=6$, up to two wrong cells can always be corrected.
+
+\begin{theorem}\label{thm:main}
+The largest dictionary of $4\times4$ markers with distance at least $6$ has exactly $60$ markers.
+\end{theorem}
+
+\paragraph{What was known.} Quesada Conejero, Mu\~noz-Salinas, Romero-Ramirez and Garrido-Jurado \cite{QC} write the search for a dictionary as a maximum-clique problem. For $4\times4$ markers and $u=6$ their exact method found $31$ markers but could not show that this is the maximum. Their second method found $34$. They state that the maximum is unknown. For $50$ markers, all six methods that they compare reach distance $4$ (their Table~1), and the largest $4\times4$ dictionary with distance $5$ in their published data has $39$ markers. The dictionary below has $60$ markers at distance $6$. So it corrects two wrong cells, where a dictionary with distance $4$ corrects one.
+
+Other $4\times4$ families that we know of are smaller or have a smaller distance. The AprilTag family \code{16h5} has $30$ markers at distance $5$. LiDARTag \cite{LiDARTag} uses AprilTag markers with $16$ cells at distance $6$, and the list \code{Tag16h6} in one public copy of the AprilTag generator has $17$ markers. Rice, Cain and Fawcett \cite{Rice} use cyclic codes to deal with the rotation of a marker, and a patent of Best, Blaum and Hetzler \cite{Blaum} constructs codes that are invariant under quarter turns. Neither of the last two treats the maximum for $4\times4$ grids. In coding theory, sets of words that stay apart under cyclic shifts are known as cyclically permutable codes \cite{Gilbert}. Theorem~\ref{thm:main} is a question of this type for a permutation with four cycles of length $4$.
+
+We found no earlier proof of Theorem~\ref{thm:main} and no earlier dictionary of more than $34$ markers for $u=6$, but we may have missed one. The $60$ markers follow quickly from a famous code, and we do not claim that others have not seen them.
+
+\paragraph{Plan.} Section~\ref{sec:lower} gives the $60$ markers. Section~\ref{sec:easy} explains why the first bound from coding theory is $64$ and why it cannot be reached. Section~\ref{sec:upper} proves the bound $60$. Section~\ref{sec:check} describes the checks. Section~\ref{sec:more} gives consequences for other shapes, and Section~\ref{sec:use} says what the result means in practice and what it does not.
+
+\section{Sixty markers}\label{sec:lower}
+
+Number the cells so that row $r$ and column $c$, both from $0$ to $3$, is bit $4r+c$ of a $16$-bit number, and write the number in hexadecimal. The Nordstrom--Robinson code \cite{NR} is the unique binary code with $256$ words of length $16$ and distance $6$, up to the order of the cells and complementing cells \cite{GP}. One copy of it is suited to our grid. Let $B$ be the $32$ sums (XOR) of subsets of
+\[\code{ffff},\ \code{f710},\ \code{4db2},\ \code{1bd8},\ \code{2e74},\]
+let $Q=\{\code{0000},\code{55c0},\code{66a0},\code{29e0},\code{1f20},\code{7a40},\code{4370},\code{3c90}\}$, and let $C=\{b\oplus q:b\in B,\ q\in Q\}$. A direct count shows:
+\begin{itemize}[nosep]
+\item $C$ has $256$ words, and any two of them differ in $6$, $8$, $10$ or $16$ cells;
+\item the quarter turn maps $C$ to itself;
+\item exactly $16$ words of $C$ do not change under the half turn $\rho^2$.
+\end{itemize}
+Leave out these $16$ words. The other $240$ words form $60$ groups of four rotations each. One word from each group gives a dictionary of $60$ markers with distance $6$, shown in Figure~\ref{fig:markers}. This proves the lower bound in Theorem~\ref{thm:main}. Among the $28{,}680$ pairs of the $240$ words, $12{,}544$ have distance $6$, $3{,}472$ have distance $8$, $12{,}544$ have distance $10$ and $120$ have distance $16$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.98\linewidth]{markers.pdf}
+\caption{A dictionary of $60$ markers with distance $6$. Black cells are ones. The number under a marker is its word in hexadecimal, where row $r$ and column $c$ is bit $4r+c$. The black border that detectors need is not drawn.}\label{fig:markers}
+\end{figure}
+
+\section{The bound 64, and why it is not reached}\label{sec:easy}
+
+This section is not needed for the proof of Theorem~\ref{thm:main}. It shows where the difficulty lies.
+
+If $D$ has $p$ markers and distance $6$, then \eqref{eq:valid} gives a binary code with $4p$ words of length $16$ and distance $6$. Such a code has at most $256$ words \cite{Best}, so $p\le64$. To see when this can be sharp we recall a proof. Let $K_j(d)=\sum_r(-1)^r\binom dr\binom{16-d}{j-r}$. For every code $C$ and every $j$,
+\begin{equation}\label{eq:delsarte}
+\sum_{x,y\in C}K_j(\dist(x,y))=\sum_{|A|=j}\Big(\sum_{x\in C}(-1)^{\sum_{i\in A}x_i}\Big)^2\ge0,
+\end{equation}
+where $A$ runs over the sets of $j$ cells. Put $P=560K_0+560K_1+168K_2+96K_3+15K_4+13K_{12}+16K_{13}$. Then $P(0)=143{,}360$, $P(d)=0$ for $d\in\{6,8,10,16\}$ and $P(d)<0$ for the other $d\ge6$. With \eqref{eq:delsarte},
+\[560\,|C|^2\le\sum_{x,y\in C}P(\dist(x,y))\le143{,}360\,|C|,\qquad\text{so }|C|\le256 .\]
+
+\begin{proposition}\label{prop:63}
+Let $C$ be a code with $256$ words of length $16$ and distance $6$ that is mapped to itself by the half turn. Then exactly $16$ words of $C$ do not change under the half turn. In particular no dictionary with distance $6$ has $64$ markers.
+\end{proposition}
+\begin{proof}
+Equality holds in the estimates above. So all distances in $C$ are even, and for $1\le j\le4$ every inner sum in \eqref{eq:delsarte} is zero. Take a random word $x$ of $C$, and let $k$ be the number of the eight pairs of opposite cells in which $x$ has two different values. The indicator of such a pair $\{a,b\}$ is $\frac12(1-(-1)^{x_a+x_b})$. By the zero sums for $j=2$ its mean is $\frac12$, and by those for $j=2$ and $j=4$ the indicators of two pairs are uncorrelated. So $k$ has mean $4$ and variance $2$. As $\dist(x,\rho^2x)=2k$ is $0$, $6$, $8$, $10$ or $16$, we have $k\in\{0,3,4,5,8\}$. The parity of $k$ is the parity of the number of ones in $x$, and this is the same for all words of $C$, since all distances are even. If it were odd, $k$ would always be $3$ or $5$, with variance $1$. So $k\in\{0,4,8\}$. Since the mean is $4$, the values $0$ and $8$ have the same probability $q$, and $32q=2$ gives $q=\frac1{16}$. These are $16$ words with $k=0$.
+
+For a dictionary with $64$ markers the $256$ rotated words form such a code, but by \eqref{eq:valid} none of them is unchanged.
+\end{proof}
+
+So $p\le63$. The values $61$, $62$ and $63$ need a finer tool, one that sees the half turn.
+
+\section{The upper bound}\label{sec:upper}
+
+\paragraph{Half-turn pairs.} Let $D$ be a dictionary with $p\ge1$ markers and distance at least $6$. We use only the half turn $\tau=\rho^2$. The $4p$ rotated words form $N=2p$ pairs $\{x,\tau x\}$, namely $\{x,\rho^2x\}$ and $\{\rho x,\rho^3x\}$ for each marker $x$. Any two different words from these pairs differ in at least $6$ cells. We show $N\le121$. As $N$ is even, this gives $p\le60$.
+
+The half turn exchanges the cells in eight pairs of opposite cells, which we number $1,\dots,8$. In each pair we fix a first cell. For a word $x$ let $t_r$ be the value of the first cell of pair $r$, and let $s_r=1$ if the two cells of the pair have different values and $s_r=0$ if not. Then $x$ is given by $(s,t)$, and $\tau x$ by $(s,t\oplus s)$. Put $S=\{r:s_r=1\}$ and $k=|S|$. Since $\dist(x,\tau x)=2k$, we have $3\le k\le8$.
+
+\paragraph{Two pairs.} Let $x=(s,t)$ and $y=(s',t')$ be words from different half-turn pairs. Let $a,b,c,d$ be the numbers of positions $r\in\{1,\dots,8\}$ with $(s_r,s_r')=(1,1),(1,0),(0,1),(0,0)$. Let $i$ be the number of positions of the first kind and $j$ the number of positions of the last kind where $t$ and $t'$ differ. We call $(a,b,c,d,i,j)$ the \emph{type} of $(x,y)$. A position with $s\ne s'$ contributes $1$ to the distance of $x$ and $y$, and a position with $s=s'$ contributes $0$ or $2$. Replacing $y$ by $\tau y$ exchanges $0$ and $2$ where $s=s'=1$ and changes nothing elsewhere. So
+\begin{equation}\label{eq:adm}
+\dist(x,y)=b+c+2(i+j)\ge6,\qquad \dist(x,\tau y)=b+c+2(a-i+j)\ge6 .
+\end{equation}
+We call a type \emph{admissible} if it satisfies \eqref{eq:adm}, $a+b\ge3$ and $a+c\ge3$, where $a+b+c+d=8$, $0\le i\le a$ and $0\le j\le d$. There are $429$ admissible types.
+
+\paragraph{Functions on pairs.} Each row of Table~\ref{tab:cert} on page~\pageref{tab:cert} consists of numbers $u,v,h\ge0$ with $u$ even and $u+v+2h\le8$, six integers $w_3,\dots,w_8$ and an integer $\lambda>0$. For a row and for disjoint sets $U,V\subseteq\{1,\dots,8\}$ with $|U|=u$, $|V|=v$, and a set $M$ of $h$ disjoint pairs $\{r,z\}$ of the remaining positions, define
+\[\varphi(x)=w_k\,\one[U\subseteq S]\,\one[V\cap S=\emptyset]\,(-1)^{\sum_{r\in U\cup V}t_r}\prod_{\{r,z\}\in M,\ r<z}(s_r-s_z).\]
+Then $\varphi(\tau x)=\varphi(x)$. Indeed, the half turn keeps $s$ and changes $t_r$ exactly for $r\in S$. If $\varphi(x)\ne0$, then $U\subseteq S$ and $V\cap S=\emptyset$, so of the values $t_r$ in the sign exactly those with $r\in U$ change, and their number $u$ is even. So $\varphi$ is a function on half-turn pairs. Put
+\[F(x,y)=\sum_{\text{rows}}\lambda\sum_{U,V,M}\varphi(x)\varphi(y).\]
+Choose one word from each of the $N$ half-turn pairs, and let $X$ be the set of these words. Then
+\begin{equation}\label{eq:sos}
+\sum_{x,y\in X}F(x,y)=\sum_{\text{rows}}\lambda\sum_{U,V,M}\Big(\sum_{x\in X}\varphi(x)\Big)^2\ge10{,}000\,N^2 .
+\end{equation}
+For the last step we keep only the first row. It has $u=v=h=0$, all $w_k=1$ and $\lambda=10{,}000$, so its only function is the constant $1$.
+
+\begin{lemma}\label{lem:F}
+Let $(a,b,c,d,i,j)$ be the type of $(x,y)$. Then
+\[F(x,y)=\sum_{\substack{\text{rows with}\\u\le a,\ v\le d}}\lambda\,w_{a+b}\,w_{a+c}\,\kappa_u(a,i)\,\kappa_v(d,j)\,\mu_h(a-u,b,c,d-v),\]
+where
+\begin{align*}
+\kappa_m(n,e)&=\sum_r(-1)^r\binom er\binom{n-e}{m-r},\\
+\mu_h(\alpha,\beta,\gamma,\delta)&=\sum_{r=0}^h(-1)^r\,r!\,(h-r)!\binom\alpha{h-r}\binom\delta{h-r}\binom\beta r\binom\gamma r .
+\end{align*}
+The same formula holds for $x=y$ with $(a,b,c,d,i,j)=(k,0,0,8-k,0,0)$.
+\end{lemma}
+\begin{proof}
+A product $\varphi(x)\varphi(y)$ can be nonzero only if $U$ lies in the $a$ positions with $s=s'=1$ and $V$ in the $d$ positions with $s=s'=0$. Its sign is then $(-1)^e$, where $e$ is the number of positions of $U\cup V$ where $t$ and $t'$ differ. Summing over $U$ and $V$ gives $\kappa_u(a,i)$ and $\kappa_v(d,j)$. For a pair $\{r,z\}\in M$ the factor $(s_r-s_z)(s'_r-s'_z)$ is $1$ if the two positions are of the kinds $(1,1)$ and $(0,0)$, it is $-1$ if they are of the kinds $(1,0)$ and $(0,1)$, and it is $0$ otherwise. So $M$ consists of $h-r$ pairs of the first sort and $r$ of the second, for some $r$. There are $(h-r)!\binom\alpha{h-r}\binom\delta{h-r}$ ways to choose the former and $r!\binom\beta r\binom\gamma r$ for the latter, where $\alpha=a-u$, $\beta=b$, $\gamma=c$ and $\delta=d-v$.
+\end{proof}
+
+\paragraph{The finite check.} By Lemma~\ref{lem:F}, $F(x,y)$ depends only on the type, so it takes $6$ values for $x=y$ and at most $429$ values for words from different half-turn pairs. We evaluate them with the numbers of Table~\ref{tab:cert}. For $x=y$ they are
+\begin{center}\begin{tabular}{lcccccc}\toprule
+$k$&3&4&5&6&7&8\\\midrule
+$F(x,x)$&$1{,}219{,}250$&$1{,}219{,}325$&$1{,}219{,}296$&$1{,}178{,}692$&$1{,}192{,}706$&$1{,}201{,}162$\\\bottomrule
+\end{tabular}\end{center}
+and for the $429$ admissible types the largest value is $-6$.
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+By \eqref{eq:sos} and the finite check,
+\[10{,}000\,N^2\le\sum_{x,y\in X}F(x,y)\le1{,}219{,}325\,N .\]
+So $N\le121.9325$, hence $N\le121$. Since $N=2p$ is even, $p\le60$. With Section~\ref{sec:lower} the maximum is $60$.
+\end{proof}
+
+\paragraph{The method.} Bounds from sums of squares over pairs of words are standard in coding theory. Section~\ref{sec:easy} uses the classical one, and Schrijver \cite{Schrijver} gives a finer one. Our certificate is of the same kind. It is fitted to the group of symmetries of the eight pairs of opposite cells, not to that of all $16$ cells, and so it can use the condition $k\ge3$. The integers were found by a numerical search. The proof does not depend on how they were found.
+
+\section{Checks}\label{sec:check}
+
+The finite check needs the $47$ rows of Table~\ref{tab:cert}, the formula in Lemma~\ref{lem:F} and a loop over $429$ types. We have checked it in three ways.
+\begin{enumerate}[nosep]
+\item A Python program evaluates the formula of Lemma~\ref{lem:F} with exact integers. It also checks the $60$ markers and the polynomial $P$.
+\item A C++ program does not use the formula. It goes through all words $y$ for one $x$ of each $k$, sums over all $U,V,M$, and finds the same values for all types.
+\item Lean~4 (version 4.38.0-rc2, without Mathlib) proves Theorem~\ref{thm:main} from the definition \eqref{eq:valid}, as \code{NR60.optimal}. It includes the $60$ markers, inequality \eqref{eq:sos}, Lemma~\ref{lem:F} and the finite check. It uses no axioms other than \code{propext}, \code{Classical.choice} and \code{Quot.sound}, and the proof was replayed in Lean's kernel.
+\end{enumerate}
+In Lean the sets $U$, $V$ and $M$ are ordered lists. This multiplies each inner sum by $u!\,v!\,2^h\,h!$, and the numbers $\lambda$ are rescaled to match. Lean also checks Proposition~\ref{prop:63} and all three parts of Proposition~\ref{prop:shapes}. The sharper bounds below use separate integer certificates. The programs, the Lean files and the markers are at \url{https://github.com/saiarung27/nr60}, where \code{bash audit/verify.sh} runs the mathematical audit.
+
+\section{Other shapes}\label{sec:more}
+
+\begin{proposition}\label{prop:shapes}
+\begin{enumerate}[label=(\alph*),nosep]
+\item Theorem~\ref{thm:main} holds for every marker with $16$ cells in any arrangement, if the quarter turn moves the cells in four cycles of length $4$.
+\item Consider markers with $16$ cells that are seen in two positions, where the half turn moves every cell, for example $2\times8$ grids. The largest dictionary with distance at least $6$ has $120$ or $121$ markers.
+\item If the four mirror images of a $4\times4$ marker must also be told apart, so that any two of the eight views of all markers differ in at least $6$ cells, then there are at most $30$ markers.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Two permutations of $16$ cells with four cycles of length $4$ differ only by a renaming of the cells, and renaming does not change Hamming distances. (b) In the same way the half turn can be taken to be $\tau$. Section~\ref{sec:upper} uses only $\tau$ and gives $N\le121$. The $240$ words of Section~\ref{sec:lower} form $120$ half-turn pairs. (c) The eight views of a marker form four half-turn pairs, so $4p\le121$.
+\end{proof}
+
+The next two checks improve (b) and (c). The dictionary of Section~\ref{sec:lower} does not have the property in (c): some of its markers differ from a mirror image of a marker in only two cells.
+
+\paragraph{Two positions.} The exact maximum in (b) is $120$. Suppose there are $121$ pairs and let $m$ count those with $k=8$. Keeping the first cell of each opposite pair in their $2m$ words halves every distance. Thus in eight bits the radius-one balls are disjoint and $18m\le256$, so $0\le m\le14$.
+
+The tables for the fifteen cases are in  \code{audit/two.txt}. Each starts with $m,\beta,\gamma_3,\ldots,\gamma_8,\eta$. The following rows have the format of Table~\ref{tab:cert}. Form their kernel as in Section~\ref{sec:upper} and add the constant $C=10^{13}$. Write $A_x=\one[k(x)=8]$, $z_x=121A_x-m$. Add to entry $(x,y)$
+\[
+\gamma_{k(x)}z_y+\gamma_{k(y)}z_x+\beta\one[x=y]z_x+
+\eta(A_x A_y-m\one[x=y]A_x).
+\]
+This correction sums to zero since $\sum_x z_x=0$ and $\sum_x A_x=m$. Thus the sum is at least $121^2 C$. Over the fifteen tables the largest of the $429$ off-diagonal values per table is $-9{,}991{,}718$. Every diagonal is at most $1{,}209{,}786{,}548{,}100{,}651<121C$. Summation gives a contradiction.
+
+\paragraph{Reflections.} At most $28$ markers are possible in (c). Reflection in the main diagonal partitions the views into $N=4p$ pairs. It swaps six pairs of cells and fixes four cells. Use Section~\ref{sec:upper} on the six exchanged positions, with $3\le k\le6$. The distance $e$ on the four fixed cells adds to both expressions in \eqref{eq:adm}. For each row $u,v,h,r,w_3,\ldots,w_6,\lambda$ of \code{audit/mirror.txt}, multiply the original features by $(-1)^{\sum_{i\in R}x_i}$ for each $r$-subset $R$ of the fixed cells. These signs are unchanged by reflection and their products sum to $\kappa_r(4,e)$. Add a constant $10^{10}$ to the resulting kernel. The largest of the $568$ admissible off-diagonal values is $-9{,}884$ and the four diagonals are at most $1{,}120{,}001{,}110{,}390$. Thus $10^{10}N^2\le1{,}120{,}001{,}110{,}390N$, giving $N\le112$.
+
+Both tables are checked with integer arithmetic in \code{audit/extensions.py} and by direct feature enumeration in \code{audit/direct.py}. These two improvements have not been formalized in Lean.
+
+\paragraph{Symmetry.} Flipping all four corners commutes with rotation and preserves every distance. Over the $240$ views, the minimum number of cells of the less frequent colour changes from six to four. Thus cell permutations and a global colour exchange cannot relate the two dictionaries, even allowing independent choices of orientation and marker numbering.
+
+\section{What the result means in practice}\label{sec:use}
+
+\paragraph{For users.} If a system needs between $35$ and $60$ markers with $16$ cells, the dictionary in Figure~\ref{fig:markers} corrects two wrong cells in every marker and every rotation. With more than $60$ markers, the distance must drop below six. Distance five also guarantees correction of two wrong cells, so the theorem alone does not decide the maximum for two-error correction.
+
+\paragraph{A warning.} A decoder that corrects two cells accepts $240\cdot(1+16+120)=32{,}880$ of the $65{,}536$ possible grids. So about half of all random patterns inside a black frame would be taken for a marker. With one corrected cell it is $240\cdot17=4{,}080$ grids, about $6\,\%$. Correcting two cells makes sense only if false detections are excluded in some other way.
+
+\paragraph{Limits.} The theorem is about cells, after the grid has been read. It says nothing about how easily a marker is found, about blur or lighting, or about how patterns with large areas of one colour behave. We tested the dictionary only on synthetic images, not with a camera.
+
+\paragraph{Open questions.} Are all optimal dictionaries equivalent under Hamming isometries that map rotation orbits to rotation orbits, allowing individual cell complements? Can $28$ be reached in Proposition~\ref{prop:shapes}(c)? What are the exact maxima for the other distances of $4\times4$ markers, and for $5\times5$ markers?
+
+\section*{Use of AI}
+This work was AI-assisted. The author is responsible for the final version.
+
+\begin{thebibliography}{99}\small
+\bibitem{Best} M.~R.~Best, A.~E.~Brouwer, F.~J.~MacWilliams, A.~M.~Odlyzko and N.~J.~A.~Sloane, Bounds for binary codes of length less than 25, IEEE Trans.\ Inform.\ Theory 24 (1978), 81--93. \href{https://doi.org/10.1109/tit.1978.1055827}{doi:10.1109/tit.1978.1055827}
+\bibitem{Blaum} J.~S.~Best, M.~Blaum and S.~R.~Hetzler, Codes of length $tn$ invariant under rotations of order $n$, US patent 9,454,426, filed 2014.
+\bibitem{ArUco} S.~Garrido-Jurado, R.~Mu\~noz-Salinas, F.~J.~Madrid-Cuevas and M.~J.~Mar\'in-Jim\'enez, Automatic generation and detection of highly reliable fiducial markers under occlusion, Pattern Recognition 47 (2014), 2280--2292. \href{https://doi.org/10.1016/j.patcog.2014.01.005}{doi:10.1016/j.patcog.2014.01.005}
+\bibitem{Gilbert} E.~N.~Gilbert, Cyclically permutable error-correcting codes, IEEE Trans.\ Inform.\ Theory 9 (1963), 175--182. \href{https://doi.org/10.1109/tit.1963.1057840}{doi:10.1109/tit.1963.1057840}
+\bibitem{GP} N.~I.~Gillespie and C.~E.~Praeger, New characterisations of the Nordstrom--Robinson codes, Bull.\ London Math.\ Soc.\ 49 (2017), 320--330. \href{https://doi.org/10.1112/blms.12016}{doi:10.1112/blms.12016}
+\bibitem{LiDARTag} J.-K.~Huang, S.~Wang, M.~Ghaffari and J.~W.~Grizzle, LiDARTag: a real-time fiducial tag system for point clouds, IEEE Robotics Autom.\ Lett.\ 6 (2021), 4875--4882. \href{https://doi.org/10.1109/lra.2021.3070302}{doi:10.1109/lra.2021.3070302}
+\bibitem{NR} A.~W.~Nordstrom and J.~P.~Robinson, An optimum nonlinear code, Information and Control 11 (1967), 613--616. \href{https://doi.org/10.1016/s0019-9958(67)90835-2}{doi:10.1016/S0019-9958(67)90835-2}
+\bibitem{Olson} E.~Olson, AprilTag: a robust and flexible visual fiducial system, IEEE Int.\ Conf.\ Robotics and Automation, 2011, 3400--3407. \href{https://doi.org/10.1109/icra.2011.5979561}{doi:10.1109/icra.2011.5979561}
+\bibitem{QC} V.~Quesada Conejero, R.~Mu\~noz-Salinas, F.~J.~Romero-Ramirez and S.~Garrido-Jurado, Maximizing inter-marker distance in square fiducial marker dictionary generation, J.~Imaging 12(11) (2026), 538. \href{https://doi.org/10.3390/jimaging12110538}{doi:10.3390/jimaging12110538}
+\bibitem{Rice} A.~C.~Rice, C.~B.~Cain and J.~K.~Fawcett, Dependable coding of fiducial tags, Ubiquitous Computing Systems, Lecture Notes in Computer Science 3598, 2005, 259--274. \href{https://doi.org/10.1007/11526858_20}{doi:10.1007/11526858\_20}
+\bibitem{Schrijver} A.~Schrijver, New code upper bounds from the Terwilliger algebra and semidefinite programming, IEEE Trans.\ Inform.\ Theory 51 (2005), 2859--2866. \href{https://doi.org/10.1109/tit.2005.851748}{doi:10.1109/tit.2005.851748}
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section*{Appendix: the certificate}
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{r|rrr|rrrrrr|r@{\hskip 16pt}r|rrr|rrrrrr|r}\toprule
+&$u$&$v$&$h$&$w_3$&$w_4$&$w_5$&$w_6$&$w_7$&$w_8$&$\lambda$&&$u$&$v$&$h$&$w_3$&$w_4$&$w_5$&$w_6$&$w_7$&$w_8$&$\lambda$\\\midrule
+\rowsfrom{certificate.tex}
+\bottomrule
+\end{tabular}
+\caption{The $47$ rows of the certificate. The same numbers are in the file \code{evidence/weights.txt}.}\label{tab:cert}
+\end{table}
+\end{document}

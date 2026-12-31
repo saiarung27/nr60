@@ -19,7 +19,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\bfseries\small\color{teal}NR60\quad\textcolor{grey}{/}\quad\textcolor{ink}{SQUARE FIDUCIAL MARKERS}}
 \fancyhead[R]{\sffamily\footnotesize\color{grey}DISCRETE MATHEMATICS}
-\fancyfoot[L]{\sffamily\footnotesize\color{grey}Private manuscript\quad / \quad 30 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Proof supplement\quad / \quad 31 December 2026}
 \fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage\;\textcolor{grey}{/ 7}}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{rulegrey}\leaders\hrule height .6pt\hfill}}
 \renewcommand{\footrule}{\hbox to\headwidth{\color{rulegrey}\leaders\hrule height .6pt\hfill}\vspace{6pt}}
@@ -231,20 +231,19 @@ Run \nn{python3 verify.py} in the package. A numerical search found the coeffici
 \sub{From a dictionary to an invariant code}
 Rotating both grids together preserves their Hamming distance. Thus all comparisons reduce to relative turns as in [1]. Observations are indexed by ID and orientation, so coincident grids at different positions count as a violation.
 
-The authors’ archived dictionaries of sizes 31 and 34 have minimum distance six over 7,626 and 9,180 unordered pairs of views, respectively. We reconstructed our dictionary from the masks on page 2. In the sources checked through 30 December 2026, we found no earlier published solution to this rotation-only problem. We make no priority claim.
+The authors’ archived dictionaries of sizes 31 and 34 have minimum distance six over 7,626 and 9,180 unordered pairs of views, respectively. We reconstructed our dictionary from the masks on page 2. In the sources checked through 31 December 2026, we found no earlier published solution to this rotation-only problem. We make no priority claim.
 
 \sub{Why use a half-turn?}
-A half-turn swaps eight disjoint pairs of cells. Relabelling gives the same pairing for every coordinate permutation of this cycle type. Thus pages 3--4 bound \emph{any} binary length-16 code of minimum distance at least six that is closed under such a permutation and has no fixed words. It contains at most $2\cdot121=242$ words. For a marker dictionary the size must also be a multiple of four, reducing the bound to 240. Whether the intermediate bound of 242 is attainable is outside our claim.
+A half-turn swaps eight disjoint pairs of cells. Relabelling gives the same pairing for every coordinate permutation of this cycle type. Thus pages 3--4 bound \emph{any} binary length-16 code of minimum distance at least six that is closed under such a permutation and has no fixed words. It contains at most $2\cdot121=242$ words. For a marker dictionary the size must also be a multiple of four, reducing the bound to 240. The separate certificates in Section 6 of the article exclude 242 even for half-turn pairs alone.
 
 Positive semidefinite bounds for unrestricted codes include the method of Gijswijt, Mittelmann and Schrijver [4]. Here the half-turn determines which words must occur together. The features on page 3 exploit that restriction directly. All weights can be checked without running the optimization that suggested them.
 
 \sub{Verification and scope}
-From the repository root, \nn{bash audit/verify.sh} rebuilds the formal proof, checks its theorem dependencies and replays its logical declarations in a fresh environment of the same kernel. The fixed-word argument, local conflicts, reflection bound and synthetic images lie outside the formal theorem. Two-error correction assumes a correctly sampled grid and polarity.
+From the repository root, \nn{bash audit/verify.sh} rebuilds the formal proof, checks its theorem dependencies and replays its logical declarations in a fresh environment of the same kernel. Lean also checks the fixed-word argument and the bounds of 121 pairs and 30 mirror-aware markers. The sharper bounds of 120 and 28 use separate integer checks. Two-error correction assumes a correctly sampled grid and polarity.
 
 \sub{References}
 {\setlength{\parskip}{3pt}\small [1] V. Quesada Conejero, R. Mu\~noz-Salinas, F. J. Romero-Ramirez and S. Garrido-Jurado. \emph{Maximizing Inter-Marker Distance in Square Fiducial Marker Dictionary Generation}. Journal of Imaging 12(11), 538 (2026), \S\S 3, 6.1--6.2. \href{https://doi.org/10.3390/jimaging12110538}{doi.org/10.3390/jimaging12110538}\par
 [2] N. I. Gillespie and C. E. Praeger. \emph{New characterisations of the Nordstrom--Robinson codes}. Bulletin of the London Mathematical Society (2017), \S 2.1. \href{https://doi.org/10.1112/blms.12016}{doi.org/10.1112/blms.12016}\par
 [3] A. W. Nordstrom and J. P. Robinson. \emph{An optimum nonlinear code}. Information and Control 11 (1967), 613--616. \href{https://doi.org/10.1016/S0019-9958(67)90835-2}{doi.org/10.1016/S0019-9958(67)90835-2}\par
 [4] D. Gijswijt, H. D. Mittelmann and A. Schrijver. \emph{Semidefinite code bounds based on quadruple distances}. IEEE Transactions on Information Theory 58 (2012), 2697--2705. \href{https://doi.org/10.1109/TIT.2012.2184845}{doi.org/10.1109/TIT.2012.2184845}\par}
-\note{\textbf{Disclosure.} This work was AI-assisted. The author is responsible for the final version.}
 \end{document}

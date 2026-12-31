@@ -16,3 +16,7 @@ evidence/note/*.log
 build/
 dist/
 *.so
+
+paper/*.aux
+paper/*.log
+paper/*.out
