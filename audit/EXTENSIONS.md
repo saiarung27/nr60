@@ -20,7 +20,7 @@ Consequently the sum over all ordered representative pairs is at least 10^10 N²
 by the sum of squares argument. The verifier enumerates all 568 admissible ordered
 off-diagonal types, with maximum −9884, and all four diagonals, with maximum
 1120001110390. Thus for N positive, 10^10 N ≤ 1120001110390 < 113 × 10^10.
-Hence N ≤ 112 and p ≤ 28. Attainment of 28 is a separate question.
+Hence N ≤ 112 and p ≤ 28. The exhaustive search below sharpens this to 22.
 
 ## Two positions have exact maximum 120
 
@@ -45,8 +45,8 @@ even though individual correction terms can be negative. For each of the 15
 cases the program checks all 429 off-diagonal types and all six diagonals.
 The largest off-diagonal is −9991718 and the largest diagonal is
 1209786548100651 < 121 C. Summing gives a strict contradiction.
-The 120-pair construction is `NR60.two_lower`. The Lean upper bound remains
-121. The improvement here uses the separate integer checks.
+The 120-pair construction is `NR60.two_lower`. The separate Lean proof uses
+three tables, described below.
 
 ## What counts as symmetry?
 
@@ -84,3 +84,23 @@ sets greedily. A clique uses at most one vertex per set. Either include the next
 vertex and restrict to its remaining neighbours, or exclude it. When fewer sets
 remain than vertices required the branch is impossible. The executable search
 in `audit/mirror22.py` stops with an error if a clique reaches the target.
+
+The C++ cross-check in `audit/mirror_full.cpp` enumerates orbits by rotation
+and horizontal coordinate reversal. It tests every cross-view distance,
+uses no symmetry reduction on the first vertex and searches the entire graph.
+It shares the independent-set coloring argument with the Python search.
+
+## Three cases in the Lean proof
+
+The conclusion `NR60.two_optimal` holds for every half-turn layout supplied
+with a bijection to eight transpositions. The tables in `NR60/Sharper.lean`
+use ordered features as in the main theorem. With 121 representatives, write
+A(x) for the indicator of level eight and m for its sum. In the three cases
+m ≤ 5, m = 6 and m ≥ 7, set z to 5 − 121A, 121A − 6 and 121A − 7 respectively.
+Add g(x)z(y) + z(x)g(y) to the positive kernel. Its sum is twice the product
+of the sums of g and z. This is nonnegative because g is nonnegative in
+the outer cases and the sum of z vanishes in the middle case. Each finite
+table has off-diagonals at most zero after adding the constant C and
+diagonals strictly below 121C. The contradiction and transport to arbitrary
+layouts are in `NR60/TwoExact.lean`. Lean also checks the 22-marker construction.
+The proof that 23 is impossible uses the two executable graph searches.

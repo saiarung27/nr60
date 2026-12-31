@@ -12,6 +12,8 @@ python3 -B evidence/verify.py
 python3 -B audit/extensions.py
 python3 -B audit/direct.py
 python3 -B audit/mirror22.py
+"${CXX:-c++}" -O3 -std=c++17 -Wall -Wextra -Werror audit/mirror_full.cpp -o "$tmp/mirror"
+"$tmp/mirror"
 python3 -B paper/check_paper.py
 python3 -B evidence/audit.py | tee "$tmp/independent.txt"
 diff -u evidence/audit.expected.txt "$tmp/independent.txt"
