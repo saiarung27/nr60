@@ -1,6 +1,7 @@
 # Goal
 Close remaining NR60 gaps and check the stronger results.
 # Done
+Optional one-mask search completed for all three masks. Only trivial stabilizer remains open.
 Restricted classification passed for translation groups of size at least four.
 Both PDFs rebuilt byte-identically. 2016 and 2022 references and stronger results integrated.
 Both link layouts passed. C++ mirror search added for independent full graph check.

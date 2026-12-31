@@ -135,3 +135,29 @@ symmetries. Each equals the article's witness under a permutation commuting
 with R and XOR by a rotation-invariant mask. Thus any inequivalent optimum
 must have only one or two translations, counting the identity. This computation
 is separate from the Lean proof. It does not settle unrestricted uniqueness.
+
+## Exactly two translations are impossible
+
+This separate, slower check runs with `python3 -B audit/one_mask.py`.
+If the only nonzero translation is h, rotation must fix h. Its support is a
+union of the four cell cycles. Since the weight is at least six, h covers
+two, three or four cycles. After permuting cycles, one representative per
+case suffices. The three decimal masks are 53643, 63903 and 65535.
+
+With H = {0,h}, use the preceding weighted search with target 120 cosets.
+To reduce the first vertex, classify each of its four bit cycles up to
+cyclic shift and bit complement. The possibilities are constant, one minority
+bit, two adjacent ones or alternating. Sort these types separately inside and
+outside the support of h. Equal keys are equivalent under shifts, flips of
+entire cycles and permutations preserving the two groups of cycles. These
+operations commute with rotation and preserve h, so the key is constant on
+each vertex and all vertices of a fixed key are interchangeable as the first
+choice. In a solution choose a vertex of minimum key and send it to the
+first vertex of that key. All other vertices still have that key or a higher
+one. The search retains every such neighbour, including equal-key neighbours.
+
+The searches return 8, 0 and 8 candidate sets respectively. Each returned
+set has 16 translations, as checked by trying every possible image of the
+smallest word. Thus all optima with any nonzero translation fall under
+the preceding classification. **An inequivalent optimum would have to
+have trivial translation group.** Existence of such an optimum is open here.
