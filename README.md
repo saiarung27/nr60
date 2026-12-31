@@ -22,7 +22,7 @@ The [robotics package](robotics/README.md) includes a Python encoder and decoder
 
 The [camera test guide](robotics/README.md#check-photographs-of-printed-markers) separates photo backgrounds and synthetic overlays from physical captures. No physical NR60 camera result is claimed.
 
-The image detector defaults to one corrected cell. Allowing two accepts about half of all uniformly random 16-bit payloads once a border has been found. See the [test conditions](robotics/README.md#controlled-image-comparison) before choosing a threshold.
+The image detector defaults to one corrected cell. Allowing two accepts about half of all uniformly random 16-bit payloads once a border has been found. See the [test conditions](robotics/README.md#controlled-image-comparison) before choosing a threshold. On 500 photos without markers, NR60 without the guard gave more false detections than AprilTag 16h5 at every setting, and the guarded detector gave none. See the [counts](robotics/README.md#false-detections-in-photos-without-markers).
 
 ## Reproduce
 

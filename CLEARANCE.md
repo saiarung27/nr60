@@ -9,7 +9,7 @@ V. Quesada Conejero, R. Muñoz-Salinas, F. J. Romero-Ramirez and S. Garrido-Jura
 - Section 3, equations (3)–(6) constrain the minimum over relative rotations both between IDs and within a single ID. The experiments in Section 6 use the rotation-only convention.
 - Section 6.1 reports an exact search reaching 31 for distance six. Section 6.2 reports 34 from the heuristic and leaves the maximum undetermined. Treating 31 as an upper bound or as the paper’s best construction would be incorrect.
 - Simultaneous rotation permutes cells, so comparing every pair of oriented views is equivalent to their relative-turn comparison. Different list positions retain duplicate patterns and thus catch all orientation ambiguities. Any valid list represents a set of the same size, and a finite valid set can be ordered as a list.
-- The result here concerns the inverse extremal question at 4 × 4 and threshold six. It imposes no border, transition-count or parity constraint. With eight distinguishable orientations the argument gives only a bound of 30. This manuscript does not establish attainability in that variant.
+- The result here concerns the inverse extremal question at 4 × 4 and threshold six. It imposes no border, transition-count or parity constraint. With eight distinguishable orientations the same argument gives only a bound of 30. The manuscript treats that variant separately and finds a maximum of 22. The upper bound of 22 rests on computer searches outside Lean.
 
 ## Published examples
 

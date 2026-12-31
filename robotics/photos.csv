@@ -1,0 +1,18 @@
+detector,corrected cells,family,own size,twice the size,total
+AprilTag library,0,AprilTag 16h5,2,6,8
+AprilTag library,0,NR60,6,28,34
+AprilTag library,1,AprilTag 16h5,39,144,183
+AprilTag library,1,NR60,138,480,618
+AprilTag library,2,AprilTag 16h5,502,1728,2230
+AprilTag library,2,NR60,1445,4879,6324
+OpenCV,0,AprilTag 16h5,0,0,0
+OpenCV,0,ArUco 4x4_50,4,3,7
+OpenCV,0,NR60,5,1,6
+OpenCV,1,AprilTag 16h5,2,4,6
+OpenCV,1,ArUco 4x4_50,30,38,68
+OpenCV,1,NR60,22,21,43
+OpenCV,2,AprilTag 16h5,35,54,89
+OpenCV,2,NR60,194,208,402
+nr60.detect (guarded),0,NR60,0,0,0
+nr60.detect (guarded),1,NR60,0,0,0
+nr60.detect (guarded),2,NR60,0,0,0

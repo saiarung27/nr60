@@ -59,6 +59,7 @@ int example(void) {
     if (!family) return 1;
     apriltag_detector_t *detector = apriltag_detector_create();
     if (!detector) { nr60_destroy(family); return 1; }
+    /* Never use 2 here. See "False detections in photos without markers". */
     apriltag_detector_add_family_bits(detector, family, 1);
     /* Detect grayscale frames and destroy each array of detections here. */
     apriltag_detector_destroy(detector);
@@ -97,6 +98,28 @@ Random interiors use identical uniformly sampled 16-bit payloads within a perfec
 The 13 [OpenCV calibration photos](https://github.com/opencv/opencv/tree/4.11.0/samples/data) named in [scenes.sha256](scenes.sha256) yielded no detections without added targets. Four rotations of 60 digitally placed markers in each scene gave 3,120 correct IDs, zero wrong IDs, zero misses and zero extra detections at radius one. The 13 backgrounds are closely related, so these counts have limited scope.
 
 To reproduce from the repository root, put the original JPEGs from OpenCV tag 4.11.0 into a local directory. Run `python3 robotics/scenes.py /path/to/photos` with the vision dependencies installed. The script checks each digest and fits a quadrilateral to four checkerboard corners. It projects a positive marker with a white margin onto that quadrilateral. Matching uses the nearest detected center within 20% of the top edge length before comparing IDs. No NR60 target was physically photographed in this experiment.
+
+## False detections in photos without markers
+
+The 13 scenes above are a small sample. A larger test uses the 500 photos of [BSDS500](https://github.com/BIDS/BSDS500), which contain no markers. Each photo is used at its own size and enlarged twice, 1,000 passes in all. Every detection is false.
+
+| Detector | Corrected cells | NR60 | ArUco 4×4 50 | AprilTag 16h5 |
+| --- | ---: | ---: | ---: | ---: |
+| `nr60.detect` (guarded) | 0, 1 or 2 | 0 | | |
+| OpenCV | 0 | 6 | 7 | 0 |
+| OpenCV | 1 | 43 | 68 | 6 |
+| OpenCV | 2 | 402 | | 89 |
+| AprilTag library | 0 | 34 | | 8 |
+| AprilTag library | 1 | 618 | | 183 |
+| AprilTag library | 2 | 6,324 | | 2,230 |
+
+**Without the guard, NR60 gives more false detections than AprilTag 16h5 at every setting.** At one corrected cell in OpenCV it is about seven times as many. In the AprilTag library it is about three to four times as many.
+
+**In the AprilTag library, set the number of corrected cells to 0 or 1.** `apriltag_detector_add_family` uses 2 by default, and that gave about six false markers per pass. Use `apriltag_detector_add_family_bits` as in the example above. Even with 1 there was more than one false marker for every two passes.
+
+The guard gave no false detections here, but it can also lose genuine markers in low contrast, uneven light or tight crops. This test contains no NR60 markers, so it does not measure that. The photos are a public research set, not camera footage from a robot.
+
+The counts are in [photos.csv](photos.csv), from OpenCV 4.11.0 and AprilTag 3.3.0 with `quad_decimate` 1. An earlier run on 17 December 2026 gave the same OpenCV counts. With AprilTag 3.4.5 it gave 36, 572 and 6,329 for NR60 and 9, 188 and 2,246 for 16h5. To repeat the test, download the photos, compile [tests/photos.c](tests/photos.c) like the AprilTag test and run `python3 robotics/photos.py BSDS500/data/images ./photos`. The script checks that the photos are the same.
 
 ## Check photographs of printed markers
 
