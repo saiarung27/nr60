@@ -249,3 +249,77 @@ theorem parity (x y : Grid) (l : List Cell) :
     simp only [unequal,bits]
     cases x i <;> cases y i <;> cases x (opposite i) <;> cases y (opposite i) <;>
       simp only [delta,Bool.xor,Bool.toNat] <;> simp <;> omega
+
+def unchanged (x : Grid) : Bool := dist x (half x) == 0
+
+theorem zero_diff (x y : Grid) (l : List Cell) :
+    countDiff x y l = 0 ↔ ∀ p ∈ l, x p = y p := by
+  induction l with
+  | nil => simp [countDiff]
+  | cons i l ih =>
+    have hd : countDiff x y (i::l) = delta (x i) (y i) + countDiff x y l := by simp [countDiff]
+    rw [hd,Nat.add_eq_zero_iff,ih,List.forall_mem_cons]
+    simp [delta]
+
+theorem unchanged_iff (x : Grid) : unchanged x = true ↔ half x = x := by
+  rw [unchanged,beq_iff_eq]
+  change countDiff x (half x) cells = 0 ↔ _
+  rw [zero_diff]
+  exact ⟨fun h => funext fun p => (h p (all_cells.2.1 p)).symm, fun h p _ => by rw [h]⟩
+
+theorem count_fixed (C : List Grid) :
+    total C (fun x => if unchanged x then 128 else 0) =
+       128 * ((C.filter unchanged).length : Int) := by
+  induction C with
+  | nil => rfl
+  | cons x C ih =>
+    rw [total_cons,ih,List.filter_cons]
+    cases unchanged x <;> simp <;> omega
+
+theorem fixed_count (C : List Grid) (size : C.length = 256)
+    (sep : C.Pairwise fun x y => 6 ≤ dist x y)
+    (closed : ∀ x ∈ C, half x ∈ C) : (C.filter unchanged).length = 16 := by
+  obtain ⟨h,ha⟩ := tight C size sep
+  have perm : (inter top).Perm cells := inter_perm top
+  have he : E C (inter top) 0 (fun _ => 1) = 0 := by
+    have eq (x y : Grid) : countDiff x y (inter top) = countDiff x y cells :=
+      (perm.map (fun p => delta (x p) (y p))).sum_nat
+    simpa only [E,energy,eq,perm.length_eq] using h
+  have hi := two_moment C top (by decide) he
+  have lo := one_moment C top 0 (fun _ => 1) (by decide) he (by decide)
+  simp only [Int.one_mul] at lo
+  have possibilities (x : Grid) (hx : x ∈ C) :
+      level top x = 0 ∨ level top x = 3 ∨ level top x = 4 ∨
+      level top x = 5 ∨ level top x = 8 := by
+    have e := ha x hx _ (closed x hx)
+    rw [self_dist] at e
+    unfold Allowed at e
+    omega
+  have eight : top.length = 8 := rfl
+  have even (x : Grid) (hx : x ∈ C) : level top x % 2 = 0 := by
+    apply Classical.byContradiction
+    intro ho
+    have bad : total C (sq top) = total C (fun _ => -4) := by
+      apply total_eq
+      intro y hy
+      have m := ha x hx y hy
+      unfold Allowed at m
+      have par := parity x y top
+      rw [pairDist_top] at par
+      have yy := possibilities y hy
+      have odd : level top y = 3 ∨ level top y = 5 := by omega
+      rcases odd with e | e <;> unfold sq z <;> rw [e,eight] <;> decide
+    rw [total_const,size] at bad
+    omega
+  have iden : total C (fun x => if unchanged x then 128 else 0) =
+      total C (fun x => sq top x + 8 * z top x + 8) := by
+    apply total_eq
+    intro x hx
+    have := possibilities x hx
+    have := even x hx
+    have e : level top x = 0 ∨ level top x = 4 ∨ level top x = 8 := by omega
+    rcases e with e | e | e <;> unfold unchanged sq z <;> rw [self_dist,e,eight] <;> decide
+  rw [count_fixed,total_add,total_add,total_mul,total_const,hi,lo,size] at iden
+  omega
+
+end NR60.Moment
