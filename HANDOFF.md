@@ -9,6 +9,6 @@ Restored MIT from paper branch. Keep all follow-up work on work/nr60-lean.
 Base 271596a passed full audit. Branch work/nr60-lean confirmed private.
 Full console output saved in audit/logs by Git commit ID.
 # Next
-Replay of 1259 declarations passed. Recheck full clean build. 22 witness and full graph search in audit/mirror22.py.
+Full clean build and replay of 1259 declarations passed. Await final integrated run. 22 witness and full graph search in audit/mirror22.py.
 # Broken or unsure
 No external review or physical camera evidence. General equivalence unresolved. Python and C++ found no 23-clique.
