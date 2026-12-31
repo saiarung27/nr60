@@ -1,5 +1,7 @@
 # NR60
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25845920.svg)](https://doi.org/10.5281/zenodo.25845920)
+
 *This work was AI-assisted. The author is responsible for the final version.*
 
 **The exact maximum is 60** for binary 4 × 4 markers at minimum Hamming distance six under quarter turns. All four orientations must be distinguishable, including different views of one marker. Every two of the 240 oriented grids differ in at least six cells. The upper bound allows arbitrary binary grids and mixed parity.
