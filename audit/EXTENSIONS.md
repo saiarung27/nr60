@@ -65,3 +65,22 @@ using each position as unused, a singleton, or an endpoint of one edge.
 It enumerates fixed-cell subsets literally and measures both distances on bit
 pairs. This cross-check uses the same certificate data without evaluating the
 binomial or matching formulas. Both programs run in the full audit.
+
+## Exact reflection maximum by exhaustive search
+
+The 22 hexadecimal representatives in `audit/mirror22.txt` use the article's bit order.
+The verifier compares all 15,400 unordered pairs among 176 views. It groups all 65,536
+words under the eight symmetries, retaining the 2,172 orbits whose internal distances
+are at least six. Two vertices are adjacent exactly when their orbits can coexist.
+It suffices to compare one word to the other orbit, since applying the inverse of
+any view to both words preserves distance and permutes the second orbit.
+
+To exclude a clique of 23, minimize its smallest representative over all such cliques.
+XOR with any of the eight masks fixed by the whole group preserves feasibility and
+commutes with every view. The smallest word must therefore be minimal over these
+masks and its own orbit. For every eligible first word search its higher neighbours
+for a clique of 22. At each recursive step partition the candidates into independent
+sets greedily. A clique uses at most one vertex per set. Either include the next
+vertex and restrict to its remaining neighbours, or exclude it. When fewer sets
+remain than vertices required the branch is impossible. The executable search
+in `audit/mirror22.py` stops with an error if a clique reaches the target.

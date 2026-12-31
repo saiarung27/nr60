@@ -11,6 +11,7 @@ python3 -B audit/check_sources.py
 python3 -B evidence/verify.py
 python3 -B audit/extensions.py
 python3 -B audit/direct.py
+python3 -B audit/mirror22.py
 python3 -B paper/check_paper.py
 python3 -B evidence/audit.py | tee "$tmp/independent.txt"
 diff -u evidence/audit.expected.txt "$tmp/independent.txt"
