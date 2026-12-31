@@ -1,5 +1,7 @@
 # NR60
 
+*This work was AI-assisted. The author is responsible for the final version.*
+
 **The exact maximum is 60** for binary 4 × 4 markers at minimum Hamming distance six under quarter turns. All four orientations must be distinguishable, including different views of one marker. Every two of the 240 oriented grids differ in at least six cells. The upper bound allows arbitrary binary grids and mixed parity.
 
 **Rotations only.** Including mirrors drops this dictionary’s minimum distance to two. The theorem concerns sampled cells. Camera detection, pose accuracy and pattern rejection require separate evaluation.
