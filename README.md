@@ -39,3 +39,8 @@ For a quick check with just Python, run `python3 -B evidence/verify.py`. For int
 With Poppler installed, run `python3 -B audit/check_paper.py` to compare the 60 printed markers and all 47 certificate rows to the verified data. [The comparison instructions](CLEARANCE.md#published-examples) describe a separate check of both published baseline dictionaries.
 
 An earlier review found a replay failure at `66155d6`. The corrected replay was rechecked on an earlier revision. This revision still needs independent review.
+
+## Licensing
+
+The software is distributed under the [MIT license](LICENSE). The article in
+`paper/` carries its own [CC BY 4.0 license](paper/LICENSE).

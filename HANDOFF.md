@@ -1,6 +1,7 @@
 # Goal
 Close remaining NR60 gaps and check the stronger results.
 # Done
+Restored MIT from paper branch. Keep all follow-up work on work/nr60-lean.
 Base 271596a passed full audit. Branch work/nr60-lean confirmed private.
 Full console output saved in audit/logs by Git commit ID.
 # Next

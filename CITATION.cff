@@ -1,7 +1,8 @@
 cff-version: 1.2.0
-message: "Please cite this work if you use it. Confirm attribution and permission with the maintainer before redistribution."
+message: "Please cite this work if you use it."
 title: "NR60 — Exact optimality for binary 4 × 4 rotation-only markers at distance six"
 type: software
+license: MIT
 authors:
   - family-names: Gunuganti
     given-names: Sai Arun
