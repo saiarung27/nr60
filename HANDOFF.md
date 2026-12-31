@@ -8,5 +8,5 @@ Moments.lean compiles through parity and both moment identities for Proposition 
 All thirteen named results replayed. Only the standard three axioms appear.
 Integrate reviewed copy of paper from 8823996, refresh checksums and run bash audit/verify.sh.
 # Broken or unsure
-Checksums need updating. Exact mirror certificate gives 28. Integer certificates exclude 121 pairs. Check uniqueness.
+Checksums need updating. Exact mirror certificate gives 28. Integer certificates exclude 121 pairs. Geometric uniqueness fails. Broader Hamming equivalence open.
 Leave main and paper untouched. External review and physical captures are outstanding.

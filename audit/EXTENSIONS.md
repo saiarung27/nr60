@@ -47,3 +47,21 @@ The largest off-diagonal is −9991718 and the largest diagonal is
 1209786548100651 < 121 C. Summing gives a strict contradiction.
 The 120-pair construction is `NR60.two_lower`. The Lean upper bound remains
 121. The improvement here uses the separate integer checks.
+
+## What counts as symmetry?
+
+Flip the four corner bits of each representative (XOR with 0x9009).
+This commutes with rotation and preserves all distances. The minimum of
+min(weight, 16 − weight) over the 240 views changes from six to four.
+Thus uniqueness fails under arbitrary relabelling of cells, global black/white
+exchange, changing representative orientations, and reordering IDs, even in
+combination. If coordinate-wise bit flips are allowed, the exhibited map
+itself is a symmetry. Uniqueness under this larger group remains unresolved here.
+
+## Independent arithmetic check
+
+`audit/direct.py` builds the signed sums by deleting one position at a time,
+using each position as unused, a singleton, or an endpoint of one edge.
+It enumerates fixed-cell subsets literally and measures both distances on bit
+pairs. This cross-check uses the same certificate data without evaluating the
+binomial or matching formulas. Both programs run in the full audit.

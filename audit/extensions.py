@@ -77,6 +77,20 @@ def two():
     print('121 half-turn pairs excluded in every case.')
 
 
+def corners():
+    from verify import rotations, histogram
+    original = [int(w, 16) for w in (HERE.parent/'evidence/markers.txt').read_text().split()]
+    require(len(original) == 60, 'dictionary size')
+    for mask, minimum in [(0, 6), (0x9009, 4)]:
+        require(len(set(rotations(mask))) == 1, 'mask must commute with rotation')
+        views = [y for x in original for y in rotations(x ^ mask)]
+        require(min(histogram(views)) == 6, 'invalid dictionary')
+        require(min(min(x.bit_count(), 16-x.bit_count()) for x in views) == minimum,
+                'weight invariant')
+    print('Corner flip distinguishes dictionaries under cell permutations and global inversion.')
+
+
 if __name__ == '__main__':
     mirror()
     two()
+    corners()
