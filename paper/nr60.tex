@@ -20,7 +20,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A square fiducial marker is a small grid of black and white cells that a camera reads in one of four rotations. A dictionary of markers can correct two wrong cells if any two of its markers, in any rotations, differ in at least six cells, and if each marker differs in at least six cells from its own rotations. We show that a dictionary of $4\times4$ markers with this property has at most $60$ markers, and that $60$ is reached. Recent work found $34$ such markers by search and left the maximum open. The $60$ markers come from the Nordstrom--Robinson code. Our main contribution is the upper bound. Coding theory gives $64$ at once, and a short argument gives $63$. For $60$ we give a certificate made of $47$ rows of small integers, which can be checked by a short program. The whole theorem is also checked in Lean~4.
+A square fiducial marker is a small grid of black and white cells that a camera reads in one of four rotations. A dictionary of markers can correct two wrong cells if any two of its markers, in any rotations, differ in at least six cells, and if each marker differs in at least six cells from its own rotations. We show that a dictionary of $4\times4$ markers with this property has at most $60$ markers, and that $60$ is reached. Recent work found $34$ such markers by search and left the maximum open. The $60$ markers come from the Nordstrom--Robinson code. Our main contribution is the upper bound. Coding theory gives $64$ at once, and a short argument gives $63$. For $60$ we give a certificate made of $47$ rows of small integers, which can be checked by a short program. Lean~4 verifies the theorem. We also obtain exact maxima of $120$ with only a half turn and $22$ with all four rotations and their reflections.
 \end{abstract}
 
 \section{Introduction}
@@ -38,6 +38,8 @@ The largest dictionary of $4\times4$ markers with distance at least $6$ has exac
 \end{theorem}
 
 \paragraph{What was known.} Quesada Conejero, Mu\~noz-Salinas, Romero-Ramirez and Garrido-Jurado \cite{QC} write the search for a dictionary as a maximum-clique problem. For $4\times4$ markers and $u=6$ their exact method found $31$ markers but could not show that this is the maximum. Their second method found $34$. They state that the maximum is unknown. For $50$ markers, all six methods that they compare reach distance $4$ (their Table~1), and the largest $4\times4$ dictionary with distance $5$ in their published data has $39$ markers. The dictionary below has $60$ markers at distance $6$. So it corrects two wrong cells, where a dictionary with distance $4$ corrects one.
+
+Garrido-Jurado et al.\ \cite{MILP} used mixed integer linear programming to generate dictionaries. Their later reflection-aware study \cite{Reflection} considers identification when mirror images can occur. Section~\ref{sec:more} treats the requirement that all eight views, including views of a single marker, be distinguishable.
 
 Other $4\times4$ families that we know of are smaller or have a smaller distance. The AprilTag family \code{16h5} has $30$ markers at distance $5$. LiDARTag \cite{LiDARTag} uses AprilTag markers with $16$ cells at distance $6$, and the list \code{Tag16h6} in one public copy of the AprilTag generator has $17$ markers. Rice, Cain and Fawcett \cite{Rice} use cyclic codes to deal with the rotation of a marker, and a patent of Best, Blaum and Hetzler \cite{Blaum} constructs codes that are invariant under quarter turns. Neither of the last two treats the maximum for $4\times4$ grids. In coding theory, sets of words that stay apart under cyclic shifts are known as cyclically permutable codes \cite{Gilbert}. Theorem~\ref{thm:main} is a question of this type for a permutation with four cycles of length $4$.
 
@@ -143,7 +145,7 @@ The finite check needs the $47$ rows of Table~\ref{tab:cert}, the formula in Lem
 \item A C++ program does not use the formula. It goes through all words $y$ for one $x$ of each $k$, sums over all $U,V,M$, and finds the same values for all types.
 \item Lean~4 (version 4.38.0-rc2, without Mathlib) proves Theorem~\ref{thm:main} from the definition \eqref{eq:valid}, as \code{NR60.optimal}. It includes the $60$ markers, inequality \eqref{eq:sos}, Lemma~\ref{lem:F} and the finite check. It uses no axioms other than \code{propext}, \code{Classical.choice} and \code{Quot.sound}, and the proof was replayed in Lean's kernel.
 \end{enumerate}
-In Lean the sets $U$, $V$ and $M$ are ordered lists. This multiplies each inner sum by $u!\,v!\,2^h\,h!$, and the numbers $\lambda$ are rescaled to match. Lean also checks Proposition~\ref{prop:63} and all three parts of Proposition~\ref{prop:shapes}. The sharper bounds below use separate integer certificates. The programs, the Lean files and the markers are at \url{https://github.com/saiarung27/nr60}, where \code{bash audit/verify.sh} runs the mathematical audit.
+In Lean the sets $U$, $V$ and $M$ are ordered lists. This multiplies each inner sum by $u!\,v!\,2^h\,h!$, and the numbers $\lambda$ are rescaled to match. Lean also checks Proposition~\ref{prop:63} and all three parts of Proposition~\ref{prop:shapes}. The exact two-position result and the mirror construction below also have Lean proofs. The upper bound of $22$ uses exhaustive search. The programs, the Lean files and the markers are at \url{https://github.com/saiarung27/nr60}, where \code{bash audit/verify.sh} runs the mathematical audit.
 
 \section{Other shapes}\label{sec:more}
 
@@ -162,7 +164,7 @@ The next two checks improve (b) and (c). The dictionary of Section~\ref{sec:lowe
 
 \paragraph{Two positions.} The exact maximum in (b) is $120$. Suppose there are $121$ pairs and let $m$ count those with $k=8$. Keeping the first cell of each opposite pair in their $2m$ words halves every distance. Thus in eight bits the radius-one balls are disjoint and $18m\le256$, so $0\le m\le14$.
 
-The tables for the fifteen cases are in  \code{audit/two.txt}. Each starts with $m,\beta,\gamma_3,\ldots,\gamma_8,\eta$. The following rows have the format of Table~\ref{tab:cert}. Form their kernel as in Section~\ref{sec:upper} and add the constant $C=10^{13}$. Write $A_x=\one[k(x)=8]$, $z_x=121A_x-m$. Add to entry $(x,y)$
+The tables for the fifteen cases are in \code{audit/two.txt}. Each starts with $m,\beta,\gamma_3,\ldots,\gamma_8,\eta$. The following rows have the format of Table~\ref{tab:cert}. Form their kernel as in Section~\ref{sec:upper} and add the constant $C=10^{13}$. Write $A_x=\one[k(x)=8]$, $z_x=121A_x-m$. Add to entry $(x,y)$
 \[
 \gamma_{k(x)}z_y+\gamma_{k(y)}z_x+\beta\one[x=y]z_x+
 \eta(A_x A_y-m\one[x=y]A_x).
@@ -171,7 +173,16 @@ This correction sums to zero since $\sum_x z_x=0$ and $\sum_x A_x=m$. Thus the s
 
 \paragraph{Reflections.} At most $28$ markers are possible in (c). Reflection in the main diagonal partitions the views into $N=4p$ pairs. It swaps six pairs of cells and fixes four cells. Use Section~\ref{sec:upper} on the six exchanged positions, with $3\le k\le6$. The distance $e$ on the four fixed cells adds to both expressions in \eqref{eq:adm}. For each row $u,v,h,r,w_3,\ldots,w_6,\lambda$ of \code{audit/mirror.txt}, multiply the original features by $(-1)^{\sum_{i\in R}x_i}$ for each $r$-subset $R$ of the fixed cells. These signs are unchanged by reflection and their products sum to $\kappa_r(4,e)$. Add a constant $10^{10}$ to the resulting kernel. The largest of the $568$ admissible off-diagonal values is $-9{,}884$ and the four diagonals are at most $1{,}120{,}001{,}110{,}390$. Thus $10^{10}N^2\le1{,}120{,}001{,}110{,}390N$, giving $N\le112$.
 
-Both tables are checked with integer arithmetic in \code{audit/extensions.py} and by direct feature enumeration in \code{audit/direct.py}. These two improvements have not been formalized in Lean.
+Both tables are checked with integer arithmetic in \code{audit/extensions.py} and by direct feature enumeration in \code{audit/direct.py}. Lean proves the exact two-position result separately as \code{NR60.two\_optimal}. It groups the possibilities into $m\le5$, $m=6$ and $m\ge7$. Its three tables use corrections $g(x)z(y)+z(x)g(y)$, with $z$ respectively $5-121A_x$, $121A_x-6$ and $121A_x-7$. Their sums are nonnegative because $g\ge0$ in the outer cases and $\sum z=0$ in the middle case.
+
+\paragraph{Exact mirror maximum.} The answer to (c) is $22$. A witness is listed below in the notation of Section~\ref{sec:lower}. Lean checks its $176$ views as \code{NR60.Mirror.witness\_valid}.
+\begin{center}\small\ttfamily
+93af 78dd 3f59 3a6f 39fa 2d77 2bbd 281b 27eb 1ebb 1ded\\
+1d12 1bd7 1781 14d8 12e2 11b4 114b 095c 05c6 0539 039a
+\end{center}
+For the upper bound, group the $65{,}536$ words under the eight symmetries. Retain each orbit whose eight views have pairwise distance at least six, obtaining $2{,}172$ vertices. Join two vertices if all cross-distances are at least six. A valid dictionary of size $23$ would give a clique of size $23$.
+
+Start with all vertices as candidates. At each node partition the candidates greedily into independent sets. A clique uses at most one vertex per set, so fewer sets than required vertices preclude a solution. Otherwise take a vertex from the last set. Search first with this vertex included, restricting the other candidates to its neighbours, and then with this vertex excluded. These two cases exhaust the possibilities. The full search in \code{audit/mirror\_full.cpp} terminates after $2{,}180{,}107$ nodes without finding such a clique. A second program, \code{audit/mirror22.py}, reduces the first vertex by simultaneous flips of symmetry-invariant cell sets and reaches the same conclusion. The upper bound uses these computations outside Lean.
 
 \paragraph{Symmetry.} Flipping all four corners commutes with rotation and preserves every distance. Over the $240$ views, the minimum number of cells of the less frequent colour changes from six to four. Thus cell permutations and a global colour exchange cannot relate the two dictionaries, even allowing independent choices of orientation and marker numbering.
 
@@ -183,7 +194,7 @@ Both tables are checked with integer arithmetic in \code{audit/extensions.py} an
 
 \paragraph{Limits.} The theorem is about cells, after the grid has been read. It says nothing about how easily a marker is found, about blur or lighting, or about how patterns with large areas of one colour behave. We tested the dictionary only on synthetic images, not with a camera.
 
-\paragraph{Open questions.} Are all optimal dictionaries equivalent under Hamming isometries that map rotation orbits to rotation orbits, allowing individual cell complements? Can $28$ be reached in Proposition~\ref{prop:shapes}(c)? What are the exact maxima for the other distances of $4\times4$ markers, and for $5\times5$ markers?
+\paragraph{Open questions.} Are all optimal dictionaries equivalent under Hamming isometries that map rotation orbits to rotation orbits, allowing individual cell complements? What are the exact maxima for the other distances of $4\times4$ markers, and for $5\times5$ markers?
 
 \section*{Use of AI}
 This work was AI-assisted. The author is responsible for the final version.
@@ -192,6 +203,8 @@ This work was AI-assisted. The author is responsible for the final version.
 \bibitem{Best} M.~R.~Best, A.~E.~Brouwer, F.~J.~MacWilliams, A.~M.~Odlyzko and N.~J.~A.~Sloane, Bounds for binary codes of length less than 25, IEEE Trans.\ Inform.\ Theory 24 (1978), 81--93. \href{https://doi.org/10.1109/tit.1978.1055827}{doi:10.1109/tit.1978.1055827}
 \bibitem{Blaum} J.~S.~Best, M.~Blaum and S.~R.~Hetzler, Codes of length $tn$ invariant under rotations of order $n$, US patent 9,454,426, filed 2014.
 \bibitem{ArUco} S.~Garrido-Jurado, R.~Mu\~noz-Salinas, F.~J.~Madrid-Cuevas and M.~J.~Mar\'in-Jim\'enez, Automatic generation and detection of highly reliable fiducial markers under occlusion, Pattern Recognition 47 (2014), 2280--2292. \href{https://doi.org/10.1016/j.patcog.2014.01.005}{doi:10.1016/j.patcog.2014.01.005}
+\bibitem{MILP} S.~Garrido-Jurado, R.~Mu\~noz-Salinas, F.~J.~Madrid-Cuevas and R.~Medina-Carnicer, Generation of fiducial marker dictionaries using mixed integer linear programming, Pattern Recognition 51 (2016), 481--491. \href{https://doi.org/10.1016/j.patcog.2015.09.023}{doi:10.1016/j.patcog.2015.09.023}
+\bibitem{Reflection} S.~Garrido-Jurado, J.~Garrido, D.~Jurado-Rodr\'iguez, F.~V\'azquez and R.~Mu\~noz-Salinas, Reflection-aware generation and identification of square marker dictionaries, Sensors 22 (2022), 8548. \href{https://doi.org/10.3390/s22218548}{doi:10.3390/s22218548}
 \bibitem{Gilbert} E.~N.~Gilbert, Cyclically permutable error-correcting codes, IEEE Trans.\ Inform.\ Theory 9 (1963), 175--182. \href{https://doi.org/10.1109/tit.1963.1057840}{doi:10.1109/tit.1963.1057840}
 \bibitem{GP} N.~I.~Gillespie and C.~E.~Praeger, New characterisations of the Nordstrom--Robinson codes, Bull.\ London Math.\ Soc.\ 49 (2017), 320--330. \href{https://doi.org/10.1112/blms.12016}{doi:10.1112/blms.12016}
 \bibitem{LiDARTag} J.-K.~Huang, S.~Wang, M.~Ghaffari and J.~W.~Grizzle, LiDARTag: a real-time fiducial tag system for point clouds, IEEE Robotics Autom.\ Lett.\ 6 (2021), 4875--4882. \href{https://doi.org/10.1109/lra.2021.3070302}{doi:10.1109/lra.2021.3070302}

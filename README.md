@@ -6,7 +6,7 @@
 
 ## Read the proof
 
-- [Article](paper/nr60.pdf) and [additional certificates](audit/EXTENSIONS.md). Lean proves the main theorem, the fixed count and the original variant bounds. Exact integer checks sharpen the two-position maximum to 120 and the mirror upper bound to 28.
+- [Article](paper/nr60.pdf) and [additional certificates](audit/EXTENSIONS.md). Lean proves the main theorem, the fixed count, the exact two-position maximum of 120 and an eight-view construction of 22. Two exhaustive clique searches exclude 23, so the mirror maximum is 22.
 
 - [Seven-page proof supplement](evidence/NR60-Optimality.pdf) with the construction, upper bound and all integer coefficients.
 - [Formal statement](NR60.lean) and [precise definition](NR60/Spec.lean) in Lean 4.38.0-rc2.
@@ -44,3 +44,11 @@ An earlier review found a replay failure at `66155d6`. The corrected replay was 
 
 The software is distributed under the [MIT license](LICENSE). The article in
 `paper/` carries its own [CC BY 4.0 license](paper/LICENSE).
+
+## Rebuild the article and supplement
+
+Run `bash audit/rebuild_papers.sh` with pdfLaTeX, the document fonts, ReportLab
+and Poppler. It uses a temporary directory and a fixed build epoch. For the
+same toolchain use `STRICT_PDF=1 bash audit/rebuild_papers.sh` to require identical
+bytes. Otherwise any byte difference triggers a comparison of the extracted text
+and every rendered page. The source for the article includes the tracked marker figure.

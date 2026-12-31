@@ -61,6 +61,11 @@ four cycles of four or eight transpositions. The statements are
 in the NR60 namespace. Reflection adds four more views per ID before the
 pairwise test. Duplicates cannot disappear.
 
-The audit replays thirteen named theorems among 820 declarations. See
+The audit replays seventeen named theorems among 1,259 declarations. See
 [additional checks](audit/EXTENSIONS.md) for what the two independent
 integer computations establish beyond these Lean statements.
+
+[Sharper](NR60/Sharper.lean) checks three finite tables. [TwoExact](NR60/TwoExact.lean)
+uses their energy bounds to prove `NR60.two_optimal` for all eight-transposition
+layouts. [MirrorWitness](NR60/MirrorWitness.lean) checks the 22-marker lower bound.
+The full graph exclusion of 23 is computational and outside Lean.

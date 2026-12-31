@@ -1,6 +1,7 @@
 # Goal
 Close remaining NR60 gaps and check the stronger results.
 # Done
+Both PDFs rebuilt byte-identically. 2016 and 2022 references and stronger results integrated.
 Both link layouts passed. C++ mirror search added for independent full graph check.
 A4 check compares page size and pixels. Test both AprilTag link layouts.
 Restored MIT from paper branch. Keep all follow-up work on work/nr60-lean.

@@ -37,7 +37,7 @@ The follow-up search on 30 December checked the source paper, its repository, in
 
 The first audit found a [kernel replay issue](audit/REVIEW.md). A subsequent review of `ade964b` accepted the replay repair and reported a polarity hazard. An independent rendering check reproduced that hazard. The [robotics guide](robotics/README.md) and [test](robotics/tests/vision.py) now document it. The older review applies to its own revision. The current candidate still needs external review.
 
-Citation metadata identifies the project maintainer for review and is provisional. Authorship, license terms for any distribution, acknowledgment of the initial construction, public release and venue are decisions for the owner. No third-party datasets or compiled dependencies are distributed here.
+Citation metadata identifies the project maintainer for review and is provisional. The software uses MIT and the article uses CC BY 4.0. Public release and venue remain owner decisions. No third-party datasets or compiled dependencies are distributed here.
 
 ## Follow-up on 31 December 2026
 

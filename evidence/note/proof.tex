@@ -239,7 +239,7 @@ A half-turn swaps eight disjoint pairs of cells. Relabelling gives the same pair
 Positive semidefinite bounds for unrestricted codes include the method of Gijswijt, Mittelmann and Schrijver [4]. Here the half-turn determines which words must occur together. The features on page 3 exploit that restriction directly. All weights can be checked without running the optimization that suggested them.
 
 \sub{Verification and scope}
-From the repository root, \nn{bash audit/verify.sh} rebuilds the formal proof, checks its theorem dependencies and replays its logical declarations in a fresh environment of the same kernel. Lean also checks the fixed-word argument and the bounds of 121 pairs and 30 mirror-aware markers. The sharper bounds of 120 and 28 use separate integer checks. Two-error correction assumes a correctly sampled grid and polarity.
+From the repository root, \nn{bash audit/verify.sh} rebuilds the formal proof, checks its theorem dependencies and replays its logical declarations in a fresh environment of the same kernel. Lean also checks the fixed count, the maximum of 120 pairs and the 22-marker mirror construction. Two exhaustive searches exclude 23 mirror-aware markers. Two-error correction assumes a correctly sampled grid and polarity.
 
 \sub{References}
 {\setlength{\parskip}{3pt}\small [1] V. Quesada Conejero, R. Mu\~noz-Salinas, F. J. Romero-Ramirez and S. Garrido-Jurado. \emph{Maximizing Inter-Marker Distance in Square Fiducial Marker Dictionary Generation}. Journal of Imaging 12(11), 538 (2026), \S\S 3, 6.1--6.2. \href{https://doi.org/10.3390/jimaging12110538}{doi.org/10.3390/jimaging12110538}\par

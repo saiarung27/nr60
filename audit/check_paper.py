@@ -48,6 +48,11 @@ def main():
     require('Sai Arun Gunuganti' in props and 'At most 60 square 4x4 markers' in props,
             'article properties')
     article_text = subprocess.check_output(['pdftotext', article, '-']).decode()
+    for key in ["10.1016/j.patcog.2015.09.023", "10.3390/s22218548"]:
+        require(key in "".join(article_text.split()), "missing article DOI " + key)
+    mirror = (ROOT / "audit/mirror22.txt").read_text().split()
+    require(" ".join(f"{int(x,16):04x}" for x in mirror) in " ".join(article_text.split()),
+            "mirror witness mismatch")
     for body in [article.with_suffix('.tex').read_text(), article_text]:
         require(body.count('AI' + '-assisted') == 1, 'article disclosure count')
     print(f'Checked 60 printed markers, 47 rows, 7 pages and Lean {pin}.')
