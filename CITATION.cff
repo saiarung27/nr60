@@ -6,6 +6,9 @@ license: MIT
 authors:
   - family-names: Gunuganti
     given-names: Sai Arun
+    orcid: "https://orcid.org/0009-0006-5914-8394"
+version: 1.0.0
+date-released: 2026-12-31
 repository-code: "https://github.com/saiarung27/nr60"
 keywords:
   - fiducial markers

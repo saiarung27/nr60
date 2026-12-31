@@ -37,8 +37,10 @@ The follow-up search on 30 December checked the source paper, its repository, in
 
 The first audit found a [kernel replay issue](audit/REVIEW.md). A subsequent review of `ade964b` accepted the replay repair and reported a polarity hazard. An independent rendering check reproduced that hazard. The [robotics guide](robotics/README.md) and [test](robotics/tests/vision.py) now document it. The older review applies to its own revision. The current candidate still needs external review.
 
-Citation metadata identifies the project maintainer for review and is provisional. The software uses MIT and the article uses CC BY 4.0. Public release and venue remain owner decisions. No third-party datasets or compiled dependencies are distributed here.
+The software uses MIT and the article uses CC BY 4.0. No third-party datasets or compiled dependencies are distributed here.
 
 ## Follow-up on 31 December 2026
 
 The [Crossref record](https://api.crossref.org/works/10.3390/jimaging12110538) and [OpenAlex record](https://openalex.org/W7224209091) each showed zero indexed citations of the source article at the time of checking. Direct Zenodo searches for the phrase pairs [fiducial markers and Nordstrom](https://zenodo.org/api/records?q=%22fiducial%20markers%22%20AND%20%22Nordstrom%22) and [marker dictionary and Hamming](https://zenodo.org/api/records?q=%22marker%20dictionary%22%20AND%20%22Hamming%22) returned no records. Further indexed searches combined 16h6, square marker dictionaries, distance six, 60 markers and rotation. These checks yielded no verified source for the preliminary attribution. An uncited or independently described solution could be missed. Priority remains unresolved.
+
+The search was repeated later on 31 December, before release, with web, arXiv and alphaXiv queries and the OpenAlex citation count. It found no earlier solution and no citation of the source article.
