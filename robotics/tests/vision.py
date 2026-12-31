@@ -103,8 +103,7 @@ def main():
         subprocess.run(['inkscape', str(ROOT/'assets/NR60-A4.svg'), '--export-dpi=254',
                         '--export-filename='+svg_render], check=True)
         for image in (image, cv2.imread(svg_render,0)):
-            detector = nr60.opencv_detector(0)
-            corners, ids, _ = detector.detectMarkers(image)
+            corners, ids, _ = nr60.detect(image, 0)
             require(ids is not None and sorted(ids.flatten())==list(range(60)), 'wrong printed IDs')
             for quad, idx in zip(corners,ids.flatten()):
                 x,y = quad[0].mean(axis=0)

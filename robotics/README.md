@@ -34,9 +34,14 @@ import cv2
 import nr60
 
 gray = cv2.imread('frame.png', cv2.IMREAD_GRAYSCALE)
-detector = nr60.opencv_detector(max_errors=1)
-corners, ids, rejected = detector.detectMarkers(gray)
+corners, ids, rejected = nr60.detect(gray, max_errors=1)
 ```
+
+Use `nr60.detect` for full images. It checks a black border, a visible white margin and a second reading of the oriented payload against each candidate. It returns corners, IDs (or `None`) and rejected quadrilaterals. The older `opencv_detector()` factory exposes raw OpenCV. It bypasses these checks, as do standalone YAML and AprilTag consumers.
+
+The guard samples nine points per cell after perspective correction. It needs edges at least 24 pixels long and enough room to sample a one-cell margin. Every sampled margin cell median must exceed every border cell median by at least 32 grayscale levels. The medians must also lie on the correct side of the midpoint of the two ring medians. A crop, low contrast or uneven lighting can therefore lose a genuine detection. A mirror or a complemented payload inside an otherwise normal border remains ambiguous.
+
+On OpenCV 4.11.0 the guard accepted the correct ID in 1,440 normal trials and rejected all 1,440 full inversions. The test covers 60 IDs, four turns, three correction radii and two renders (straight and tilted with blur). These are repeated synthetic conditions. Raw OpenCV results in the comparison table below remain a separate baseline.
 
 The image detector defaults to one correction. Its radius can be 0, 1 or 2. A radius of two accepts 32,880 of the 65,536 possible payloads, including valid words. A radius of one accepts 4,080. Choose it with the cost of false positives in mind. OpenCV’s low-level `identify` reports the corrective turn, the inverse of the observed clockwise rotation in this package.
 
@@ -83,3 +88,25 @@ The script accepts `HEADERS` and `LIBDIR` for nonstandard AprilTag locations. It
 | AprilTag 16h5 | 2 | 120/120 | 120/120 | 120/120 | 80/120 | 12 | 500/2,000 |
 
 Random interiors use identical uniformly sampled 16-bit payloads within a perfect black border and white margin, including any incidental valid words. These are deliberately tag-shaped negatives. Rows labeled `uniform-payload` in the CSV count the exact correction region using disjoint Hamming balls. The maximum unique decoding radii follow from the measured distances 6, 4 and 5. The random seed is 6016. The test has no physical camera, scene clutter, lens or lighting variation. These results cannot establish field performance or a real-world false-positive rate.
+
+
+## Checks on photographed backgrounds
+
+The 13 [OpenCV calibration photos](https://github.com/opencv/opencv/tree/4.11.0/samples/data) named in [scenes.sha256](scenes.sha256) yielded no detections without added targets. Four rotations of 60 digitally placed markers in each scene gave 3,120 correct IDs, zero wrong IDs, zero misses and zero extra detections at radius one. The 13 backgrounds are closely related, so these counts have limited scope.
+
+To reproduce from the repository root, put the original JPEGs from OpenCV tag 4.11.0 into a local directory. Run `python3 robotics/scenes.py /path/to/photos` with the vision dependencies installed. The script checks each digest and fits a quadrilateral to four checkerboard corners. It projects a positive marker with a white margin onto that quadrilateral. Matching uses the nearest detected center within 20% of the top edge length before comparing IDs. No NR60 target was physically photographed in this experiment.
+
+## Check photographs of printed markers
+
+Print the sheet at actual size and check the scale bar. Use one marker per image and keep an unmodified copy of each frame. Vary angle, range, focus and lighting. Include scenes without a marker and separate negative prints. Label before detection. Record the camera settings, conditions and original file hashes alongside the frames. A small set can expose a failure but cannot establish a deployment error rate.
+
+Create a CSV next to the images. Coordinates refer to the original stored pixels, ignoring EXIF rotation. Use the mean of the four independently labeled corners. Fix a tolerance in pixels in advance. For an image where every detection should be rejected, use a dash as the ID.
+
+```csv
+image,id,x,y,tolerance
+normal.png,17,320,240,12
+background.png,-,,,
+inverted.png,-,,,
+```
+
+Run `python3 robotics/camera_check.py labels.csv --radius 1`. The script reports the nearest target's ID result, missed targets, extra detections and false hits on negatives. It measures ID and center location only. Use separate runs for different conditions. Retain every failure and report the denominators.

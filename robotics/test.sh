@@ -15,6 +15,8 @@ for file in nr60.h nr60.yml NR60-A4.svg NR60-A4.pdf; do
     cmp "assets/$file" "$tmp/export/$file"
 done
 python3 tests/vision.py
+python3 tests/guard.py
+python3 tests/labels.py
 python3 benchmark.py > "$tmp/results.csv"
 diff -u benchmark.csv "$tmp/results.csv"
 echo 'Synthetic image benchmark reproduced.'

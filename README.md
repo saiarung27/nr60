@@ -16,7 +16,9 @@
 
 The [robotics package](robotics/README.md) includes a Python encoder and decoder, [OpenCV YAML](robotics/assets/nr60.yml), [AprilTag 3 C header](robotics/assets/nr60.h), [A4 PDF](robotics/assets/NR60-A4.pdf), [A4 SVG](robotics/assets/NR60-A4.svg) and a [synthetic comparison](robotics/benchmark.csv) with ArUco 4×4 50 and AprilTag 16h5. These optional files are tested separately with `bash robotics/test.sh`.
 
-**Use positive prints with a black border.** In a controlled OpenCV 4.11 test with correction disabled, 224 of 240 inverted views decoded to a wrong ID. [The polarity test](robotics/README.md#print-or-load) explains why.
+**Use positive prints with a black border.** Use the [guarded image detector](robotics/README.md#print-or-load) via `nr60.detect(gray)`. It rejected 1,440 fully inverted synthetic trials. Raw OpenCV returned a wrong ID for 224 of 240 inverted views with correction disabled. The raw factory, exported dictionaries and payload-only decoder do not enforce print polarity.
+
+The [camera test guide](robotics/README.md#check-photographs-of-printed-markers) separates photo backgrounds and synthetic overlays from physical captures. No physical NR60 camera result is claimed.
 
 The image detector defaults to one corrected cell. Allowing two accepts about half of all uniformly random 16-bit payloads once a border has been found. See the [test conditions](robotics/README.md#controlled-image-comparison) before choosing a threshold.
 

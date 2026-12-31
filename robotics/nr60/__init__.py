@@ -88,3 +88,64 @@ def opencv_detector(max_errors: int = 1):
     params = cv2.aruco.DetectorParameters()
     params.errorCorrectionRate = max_errors / 2
     return cv2.aruco.ArucoDetector(opencv_dictionary(), params)
+
+
+def _positive_print(gray, quad, marker_id, radius):
+    """Validate the physical border, surrounding margin and oriented payload."""
+    import cv2
+    import numpy as np
+    # The six-cell marker occupies [1,7] in an eight-cell square.
+    corners = np.asarray(quad, np.float32).reshape(4, 2)
+    if not np.isfinite(corners).all() or not cv2.isContourConvex(corners):
+        return False
+    if np.min(np.linalg.norm(corners - np.roll(corners, 1, axis=0), axis=1)) < 24:
+        return False
+    target = np.float32([[8, 8], [56, 8], [56, 56], [8, 56]])
+    transform = cv2.getPerspectiveTransform(target, corners)
+    # Sample the central half of each cell. Never synthesize a missing margin.
+    centers = np.arange(8, dtype=np.float32) * 8 + 4
+    axis = (centers[:, None] + np.float32([-2, 0, 2])).ravel()
+    points = np.stack(np.meshgrid(axis, axis), axis=-1)
+    xy = cv2.perspectiveTransform(points, transform)
+    h, w = gray.shape
+    if not (np.isfinite(xy).all() and (xy >= 0).all()
+            and (xy[..., 0] < w - 1).all() and (xy[..., 1] < h - 1).all()):
+        return False
+    samples = cv2.remap(gray, xy, None, cv2.INTER_LINEAR)
+    cells = np.median(samples.reshape(8, 3, 8, 3), axis=(1, 3))
+
+    def ring(m):
+        return np.concatenate((m[0], m[-1], m[1:-1, 0], m[1:-1, -1]))
+
+    light = ring(cells)
+    dark = ring(cells[1:-1, 1:-1])
+    if light.min() - dark.max() < 32:
+        return False
+    threshold = (np.median(light) + np.median(dark)) / 2
+    if light.min() <= threshold or dark.max() >= threshold:
+        return False
+    word = sum(int(v < threshold) << i for i, v in enumerate(cells[2:6, 2:6].flat))
+    hit = decode(word, radius)
+    return hit is not None and hit.marker_id == marker_id and hit.clockwise_turns == 0
+
+
+def detect(gray, max_errors: int = 1):
+    """Return accepted corners, IDs and rejected quads for uint8 grayscale images.
+
+    Requires a visible white margin and black border. Keep opencv_detector()
+    for raw OpenCV behavior. This filter cannot detect mirrored video or a
+    complemented payload printed inside an otherwise normal border.
+    """
+    import numpy as np
+    if not isinstance(gray, np.ndarray) or gray.ndim != 2 or gray.dtype != np.uint8 or not gray.size:
+        raise ValueError('expected a nonempty uint8 grayscale image')
+    raw, ids, rejected = opencv_detector(max_errors).detectMarkers(gray)
+    if ids is None:
+        return (), None, tuple(rejected)
+    kept, dropped = [], list(rejected)
+    for i, quad in enumerate(raw):
+        if _positive_print(gray, quad, int(ids[i, 0]), max_errors):
+            kept.append(i)
+        else:
+            dropped.append(quad)
+    return tuple(raw[i] for i in kept), ids[kept] if kept else None, tuple(dropped)
