@@ -46,3 +46,15 @@ example :
 
 #check NR60.HalfLayout.bounds
 #print axioms NR60.HalfLayout.bounds
+
+#check NR60.Sharper.exact_upper
+#print axioms NR60.Sharper.exact_upper
+
+#check NR60.two_optimal
+#print axioms NR60.two_optimal
+
+#check NR60.Mirror.witness_length
+#print axioms NR60.Mirror.witness_length
+
+#check NR60.Mirror.witness_valid
+#print axioms NR60.Mirror.witness_valid

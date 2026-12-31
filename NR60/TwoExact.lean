@@ -114,3 +114,12 @@ theorem exact_upper (D : List Grid) (hv : twoValid D) : D.length ≤ 120 := by
 
   · omega
 end NR60.Sharper
+
+namespace NR60
+theorem two_optimal {A : Type} (L : HalfLayout A) :
+    (∃ D, L.valid D ∧ D.length = 120) ∧ (∀ D, L.valid D → D.length ≤ 120) := by
+  refine ⟨L.bounds.1, ?_⟩
+  intro D h
+  have hu := Sharper.exact_upper _ ((L.equivalent D).mp h)
+  simpa only [List.length_map] using hu
+end NR60
