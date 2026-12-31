@@ -1,4 +1,4 @@
-compiler-only declarations excluded: 8
+compiler-only declarations excluded: 9
 NR60.Spec: 31 declarations checked
 NR60.Gram: 28 declarations checked
 NR60.Counts: 117 declarations checked
@@ -6,11 +6,14 @@ NR60.Features: 111 declarations checked
 NR60.Geometry: 42 declarations checked
 NR60.Certificate: 36 declarations checked
 NR60.Enumeration: 27 declarations checked
-NR60.Moments: 101 declarations checked
 NR60.Checks: 105 declarations checked
 NR60.Packed: 45 declarations checked
 NR60.Witness: 96 declarations checked
 NR60.Layouts: 74 declarations checked
+NR60.Sharper: 331 declarations checked
+NR60.TwoExact: 32 declarations checked
+NR60.MirrorWitness: 76 declarations checked
+NR60.Moments: 101 declarations checked
 NR60: 7 declarations checked
 kernel replay passed for NR60.witness_valid
 kernel replay passed for NR60.verified
@@ -25,7 +28,11 @@ kernel replay passed for NR60.two_lower
 kernel replay passed for NR60.two_upper
 kernel replay passed for NR60.mirror_upper
 kernel replay passed for NR60.HalfLayout.bounds
-project declarations collected: 820
+kernel replay passed for NR60.Sharper.exact_upper
+kernel replay passed for NR60.two_optimal
+kernel replay passed for NR60.Mirror.witness_length
+kernel replay passed for NR60.Mirror.witness_valid
+project declarations collected: 1259
 EXPECTED REJECTION BitFlip
 EXPECTED REJECTION MissingRow
 EXPECTED REJECTION Hole
