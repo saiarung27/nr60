@@ -1,6 +1,6 @@
 # Problem scope and attribution
 
-Private check updated 30 December 2026. The result is phrased as a mathematical statement. Publication priority remains unverified.
+Check updated 31 December 2026. The result is phrased as a mathematical statement. Publication priority remains unverified.
 
 ## Exactly which problem
 
@@ -35,9 +35,9 @@ A limited public search used the marker paper title and combinations of fiducial
 
 The follow-up search on 30 December checked the source paper, its repository, indexed citations, and queries using terms including `16h6`, `60 markers`, `distance 6`, `4x4`, `fiducial`, `rotation-invariant` and `Nordstrom-Robinson`. We found no earlier published solution to the same rotation-only problem in the sources examined. No verified source for the preliminary claim emerged. This is a limited search. It leaves attribution unresolved. Further leads should be checked for the construction and the universal upper certificate separately. The [quadruple-distance bounds](https://doi.org/10.1109/TIT.2012.2184845) concern unrestricted codes and provide context for the method.
 
-The first private audit found a [kernel replay issue](audit/REVIEW.md). A subsequent review of `ade964b` accepted the replay repair and reported a polarity hazard. An independent rendering check reproduced that hazard. The [robotics guide](robotics/README.md) and [test](robotics/tests/vision.py) now document it. The older review applies to its own revision. Fresh external review of the current candidate is pending.
+The first audit found a [kernel replay issue](audit/REVIEW.md). A subsequent review of `ade964b` accepted the replay repair and reported a polarity hazard. An independent rendering check reproduced that hazard. The [robotics guide](robotics/README.md) and [test](robotics/tests/vision.py) now document it. The older review applies to its own revision. The current candidate still needs external review.
 
-The repository is private. Citation metadata identifies the project maintainer for review and is provisional. Authorship, license terms for any distribution, acknowledgment of the initial construction, public release and venue are decisions for the owner. No third-party datasets or compiled dependencies are distributed here.
+Citation metadata identifies the project maintainer for review and is provisional. Authorship, license terms for any distribution, acknowledgment of the initial construction, public release and venue are decisions for the owner. No third-party datasets or compiled dependencies are distributed here.
 
 ## Follow-up on 31 December 2026
 

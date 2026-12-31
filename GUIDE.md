@@ -44,3 +44,23 @@ Lean selects ordered positions and directed edges. A row therefore counts each c
 The Python generators suggest data and proof splits. The kernel verifies the supplied data against the definitions, so a generator error cannot justify a false theorem. The Python and C++ checks additionally evaluate the tighter numerical bounds printed in the note. The audit compares the generators, marker list, certificate rows, CSV scores, axiom report and replay transcript.
 
 The separate proof about 16 forced half-turn fixed words on page 5 is supplementary. The universal bound does not need code classification, symmetry of the dictionary beyond rotations, a particular construction, linearity, or parity. Neither the minimum outside conflict count nor any camera benchmark serves as an upper bound.
+
+## Supplementary results
+
+[Moments](NR60/Moments.lean) proves the fixed count in Proposition 2.
+The table stores the residual polynomial after removing the constant term.
+The recurrence splits subsets according to whether they contain the next cell.
+At zero remaining cells the terms are nonnegative multiples of squares.
+Equality forces the distance restrictions and the vanishing second and fourth
+moments used in the article. The Boolean fixed test is proved equivalent to
+equality under a half turn. The separate corollary is `NR60.no64`.
+
+[Layouts](NR60/Layouts.lean) uses a bijection and a commuting turn to express
+four cycles of four or eight transpositions. The statements are
+`Layout.optimal`, `HalfLayout.bounds`, `two_lower`, `two_upper` and `mirror_upper`
+in the NR60 namespace. Reflection adds four more views per ID before the
+pairwise test. Duplicates cannot disappear.
+
+The audit replays thirteen named theorems among 820 declarations. See
+[additional checks](audit/EXTENSIONS.md) for what the two independent
+integer computations establish beyond these Lean statements.

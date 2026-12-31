@@ -1,18 +1,18 @@
-# Historical response to the private audit
+# Historical response to the earlier audit
 
-This account records the Lean 4.19 audit and repair. Its counts and comparison instructions refer to that revision. The current [toolchain](../lean-toolchain) uses Lean 4.38.0-rc2. Its [expected replay transcript](verified.txt) lists 820 checked declarations and eight excluded compiler declarations. The earlier verdict does not cover the current draft.
+This account records the Lean 4.19 audit and repair. Its counts and comparison instructions refer to that revision. The current [toolchain](../lean-toolchain) uses Lean 4.38.0-rc2. Its [expected replay transcript](verified.txt) lists 820 checked declarations and eight excluded compiler declarations. The earlier verdict does not cover the current revision.
 
-The original report examined commit `66155d6194cce1ee5cfdfc6d0914ac91951f575d`. It accepted the mathematics, the problem definition, the witness, the clean build and the two independent scoring checks. It blocked sign-off because the separate kernel replay failed. That finding was reproducible. The report is private, and its verdict applies to the exact revision it inspected.
+The original report examined commit `66155d6194cce1ee5cfdfc6d0914ac91951f575d`. It accepted the mathematics, the problem definition, the witness, the clean build and the two independent scoring checks. It blocked sign-off because the separate kernel replay failed. That finding was reproducible. The verdict applies to the exact revision it inspected.
 
 ## What failed
 
-A single call to Lean 4.19’s `Environment.replay` grouped every module into one elaborator environment. The asynchronous declaration index normalizes private names with `privateToUserName`. In the compiled project, both Counts and Features contain generated `Hist.inc.match_1` equation lemmas and a splitter. The original procedure produced duplicate-name panics and ended with an unreplayed declaration.
+A single call to Lean 4.19’s `Environment.replay` grouped every module into one elaborator environment. The asynchronous declaration index normalizes module-local names with `privateToUserName`. In the compiled project, both Counts and Features contain generated `Hist.inc.match_1` equation lemmas and a splitter. The original procedure produced duplicate-name panics and ended with an unreplayed declaration.
 
 ## Correction
 
 [Replay.lean](Replay.lean) groups the exact same set of declarations by originating module. It starts with Init and Std at the default trust level zero. It follows the import order supplied by Lean. After each module, it builds a fresh elaborator wrapper around the kernel environment just checked. This resets the asynchronous index and retains the checked constants. The target never receives the loaded project environment.
 
-It checks each batch in the kernel map, compares the total with the number collected, and checks every original full name, type, universe parameters and available value against the final kernel map. This last check uses `Kernel.Environment.find?` because a new wrapper’s asynchronous lookup misses earlier local additions. All private equation lemmas and splitters remain in scope. Neither the theorem nor any of the eleven proof modules changed.
+It checks each batch in the kernel map, compares the total with the number collected, and checks every original full name, type, universe parameters and available value against the final kernel map. This last check uses `Kernel.Environment.find?` because a new wrapper’s asynchronous lookup misses earlier local additions. All module-local equation lemmas and splitters remain in scope. Neither the theorem nor any of the eleven proof modules changed.
 
 The replay excludes 719 compiler-generated unsafe or partial declarations, in line with Lean 4.19’s replay implementation. It rejects any theorem in the excluded set and any new axiom in the logical inputs. The ordinary build, the declaration scan and the axiom transcript provide separate checks. The kernel, installed Lean distribution and its standard library remain trusted. This is a second invocation of Lean’s own kernel, not an independently implemented type checker.
 

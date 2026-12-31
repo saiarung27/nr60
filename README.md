@@ -6,10 +6,12 @@
 
 ## Read the proof
 
-- [Seven-page manuscript](evidence/NR60-Optimality.pdf) with the construction, upper bound and all integer coefficients.
+- [Article](paper/nr60.pdf) and [additional certificates](audit/EXTENSIONS.md). Lean proves the main theorem, the fixed count and the original variant bounds. Exact integer checks sharpen the two-position maximum to 120 and the mirror upper bound to 28.
+
+- [Seven-page proof supplement](evidence/NR60-Optimality.pdf) with the construction, upper bound and all integer coefficients.
 - [Formal statement](NR60.lean) and [precise definition](NR60/Spec.lean) in Lean 4.38.0-rc2.
 - [Proof guide](GUIDE.md) with the correspondence between the note, source files and tests.
-- [Audit results](audit/verified.txt), [theorem dependencies](audit/axioms.txt) and [response to the private review](audit/REVIEW.md).
+- [Audit results](audit/verified.txt), [theorem dependencies](audit/axioms.txt) and [response to the earlier review](audit/REVIEW.md).
 - [Research scope and provenance](CLEARANCE.md).
 
 ## Try the dictionary
@@ -36,4 +38,4 @@ For a quick check with just Python, run `python3 -B evidence/verify.py`. For int
 
 With Poppler installed, run `python3 -B audit/check_paper.py` to compare the 60 printed markers and all 47 certificate rows to the verified data. [The comparison instructions](CLEARANCE.md#published-examples) describe a separate check of both published baseline dictionaries.
 
-This is a private research draft. An earlier review found a replay failure at `66155d6`. The corrected replay was rechecked on an earlier revision. Independent review of this manuscript and toolchain revision remains pending.
+An earlier review found a replay failure at `66155d6`. The corrected replay was rechecked on an earlier revision. This revision still needs independent review.
